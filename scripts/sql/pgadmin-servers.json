@@ -1,0 +1,13 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "Funded Startups Jobs RAG (local demo)",
+      "Group": "Servers",
+      "Host": "localhost",
+      "Port": 5433,
+      "MaintenanceDB": "f2h",
+      "Username": "f2h",
+      "SSLMode": "prefer"
+    }
+  }
+}

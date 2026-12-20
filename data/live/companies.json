@@ -1,0 +1,189 @@
+{
+  "description": "Reviewed company-to-board mappings for the live dataset. Only entries with board_verified true are polled. Verification means the official site links to that exact Ashby board (board_evidence). Run `python -m app.cli verify-company` to add or recheck an entry.",
+  "companies": [
+    {
+      "id": "live_metaview",
+      "canonical_name": "Metaview",
+      "aliases": [],
+      "official_domain": "metaview.ai",
+      "careers_url": "https://metaview.ai/careers",
+      "board_provider": "ashby",
+      "board_id": "metaview",
+      "board_verified": true,
+      "board_evidence": [
+        {
+          "claim": "https://metaview.ai/careers links to the ashby board 'metaview'",
+          "source_url": "https://metaview.ai/careers",
+          "checked_at": "2026-12-05T14:36:56+00:00"
+        }
+      ],
+      "uk_location_evidence": [],
+      "review": "domain proposed by Claude Code from public knowledge; awaiting human review"
+    },
+    {
+      "id": "live_fractile",
+      "canonical_name": "Fractile",
+      "aliases": [],
+      "official_domain": "fractile.ai",
+      "careers_url": "https://fractile.ai/jobs",
+      "board_provider": "ashby",
+      "board_id": "fractile",
+      "board_verified": true,
+      "board_evidence": [
+        {
+          "claim": "https://fractile.ai/jobs links to the ashby board 'fractile'",
+          "source_url": "https://fractile.ai/jobs",
+          "checked_at": "2026-12-05T14:36:57+00:00"
+        }
+      ],
+      "uk_location_evidence": [],
+      "review": "domain proposed by Claude Code from public knowledge; awaiting human review"
+    },
+    {
+      "id": "live_dash0",
+      "canonical_name": "Dash0",
+      "aliases": [],
+      "official_domain": "dash0.com",
+      "careers_url": "https://dash0.com/careers",
+      "board_provider": "ashby",
+      "board_id": "dash0",
+      "board_verified": true,
+      "board_evidence": [
+        {
+          "claim": "https://dash0.com/careers links to the ashby board 'dash0'",
+          "source_url": "https://dash0.com/careers",
+          "checked_at": "2026-12-05T14:36:57+00:00"
+        }
+      ],
+      "uk_location_evidence": [],
+      "review": "domain proposed by Claude Code from public knowledge; awaiting human review"
+    },
+    {
+      "id": "live_conveo",
+      "canonical_name": "Conveo",
+      "aliases": [],
+      "official_domain": "conveo.ai",
+      "careers_url": "https://conveo.ai/careers",
+      "board_provider": "ashby",
+      "board_id": "conveo",
+      "board_verified": true,
+      "board_evidence": [
+        {
+          "claim": "https://conveo.ai/careers links to the ashby board 'conveo'",
+          "source_url": "https://conveo.ai/careers",
+          "checked_at": "2026-12-05T14:36:58+00:00"
+        }
+      ],
+      "uk_location_evidence": [],
+      "review": "domain proposed by Claude Code from public knowledge; awaiting human review"
+    },
+    {
+      "id": "live_duvo",
+      "canonical_name": "Duvo",
+      "aliases": [],
+      "official_domain": "duvo.ai",
+      "careers_url": "https://duvo.ai/careers",
+      "board_provider": "ashby",
+      "board_id": "duvo",
+      "board_verified": true,
+      "board_evidence": [
+        {
+          "claim": "https://duvo.ai/careers links to the ashby board 'duvo'",
+          "source_url": "https://duvo.ai/careers",
+          "checked_at": "2026-12-05T14:36:59+00:00"
+        }
+      ],
+      "uk_location_evidence": [],
+      "review": "domain proposed by Claude Code from public knowledge; awaiting human review"
+    },
+    {
+      "id": "live_escape",
+      "canonical_name": "Escape",
+      "aliases": [
+        "Escape Technologies"
+      ],
+      "official_domain": "escape.tech",
+      "careers_url": "https://escape.tech/careers",
+      "board_provider": "ashby",
+      "board_id": "escape",
+      "board_verified": true,
+      "board_evidence": [
+        {
+          "claim": "https://escape.tech/careers links to the ashby board 'escape'",
+          "source_url": "https://escape.tech/careers",
+          "checked_at": "2026-12-05T14:36:59+00:00"
+        }
+      ],
+      "uk_location_evidence": [],
+      "review": "domain proposed by Claude Code from public knowledge; awaiting human review"
+    },
+    {
+      "id": "live_flowengineering",
+      "canonical_name": "Flow Engineering",
+      "aliases": [],
+      "official_domain": "flowengineering.com",
+      "careers_url": "https://flowengineering.com/careers",
+      "board_provider": "ashby",
+      "board_id": "flowengineering",
+      "board_verified": true,
+      "board_evidence": [
+        {
+          "claim": "https://flowengineering.com/careers links to the ashby board 'flowengineering'",
+          "source_url": "https://flowengineering.com/careers",
+          "checked_at": "2026-12-05T14:37:00+00:00"
+        }
+      ],
+      "uk_location_evidence": [],
+      "review": "domain proposed by Claude Code from public knowledge; awaiting human review"
+    },
+    {
+      "id": "live_se3",
+      "canonical_name": "SE3",
+      "aliases": [],
+      "official_domain": "se3.ai",
+      "careers_url": "https://se3.ai/careers",
+      "board_provider": "ashby",
+      "board_id": "se3",
+      "board_verified": true,
+      "board_evidence": [
+        {
+          "claim": "https://se3.ai/careers links to the ashby board 'se3'",
+          "source_url": "https://se3.ai/careers",
+          "checked_at": "2026-12-05T14:37:00+00:00"
+        }
+      ],
+      "uk_location_evidence": [],
+      "review": "domain proposed by Claude Code from public knowledge; awaiting human review"
+    },
+    {
+      "id": "live_wayve",
+      "canonical_name": "Wayve",
+      "aliases": [
+        "Wayve Technologies"
+      ],
+      "official_domain": "wayve.ai",
+      "careers_url": null,
+      "board_provider": "ashby",
+      "board_id": "wayve",
+      "board_verified": false,
+      "board_evidence": [],
+      "uk_location_evidence": [],
+      "review": "domain proposed by Claude Code from public knowledge; awaiting human review",
+      "verification_note": "https://wayve.ai: HTTP 403; https://wayve.ai/careers: HTTP 403; https://wayve.ai/jobs: HTTP 403; https://wayve.ai/careers/: HTTP 403; https://wayve.ai/company/careers: HTTP 403; https://wayve.ai/about/careers: HTTP 403"
+    },
+    {
+      "id": "live_lovable",
+      "canonical_name": "Lovable",
+      "aliases": [],
+      "official_domain": "lovable.dev",
+      "careers_url": null,
+      "board_provider": "ashby",
+      "board_id": "lovable",
+      "board_verified": false,
+      "board_evidence": [],
+      "uk_location_evidence": [],
+      "review": "domain proposed by Claude Code from public knowledge; awaiting human review",
+      "verification_note": "https://lovable.dev: HTTP 403; https://lovable.dev/careers: no link to the board; https://lovable.dev/jobs: no link to the board; https://lovable.dev/careers/: no link to the board; https://lovable.dev/company/careers: no link to the board; https://lovable.dev/about/careers: HTTP 404"
+    }
+  ]
+}

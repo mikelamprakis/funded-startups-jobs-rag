@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.DS_Store
+
+# Personal notes, explainers, course and drafts: kept locally, not published
+docs/notes/
+
+# AI assistant instructions: local only
+CLAUDE.md
+AGENTS.md
+
+# IDE settings
+.idea/

@@ -1,0 +1,499 @@
+{
+  "dataset": {
+    "id": "demo",
+    "kind": "demo",
+    "description": "Synthetic fixture corpus. Every company, person, funding round, URL and job posting is invented for testing; .example domains are reserved and resolve nowhere.",
+    "fixed_as_of": "2026-11-30",
+    "provenance": {"label": "synthetic-fixture", "version": "demo-v2", "author": "funding-to-hiring-rag maintainers"}
+  },
+  "companies": [
+    {
+      "id": "cmp_ledgerloop", "canonical_name": "Ledgerloop", "official_domain": "ledgerloop.example",
+      "aliases": ["Ledgerloop Ltd", "LedgerLoop"],
+      "uk_location_evidence": [{"claim": "Registered office in Leeds", "source_url": "https://ledgerloop.example/legal"}],
+      "board_provider": "ashby", "board_id": "ledgerloop", "board_verified": true
+    },
+    {
+      "id": "cmp_brightwave", "canonical_name": "Brightwave Analytics", "official_domain": "brightwave.example",
+      "aliases": ["Brightwave"],
+      "uk_location_evidence": [{"claim": "Office in Manchester (Ancoats)", "source_url": "https://brightwave.example/about"}],
+      "board_provider": "greenhouse", "board_id": "brightwave", "board_verified": true
+    },
+    {
+      "id": "cmp_quillpay", "canonical_name": "Quillpay", "official_domain": "quillpay.example",
+      "aliases": [],
+      "uk_location_evidence": [{"claim": "Headquartered in Manchester", "source_url": "https://quillpay.example/company"}],
+      "board_provider": "lever", "board_id": "quillpay", "board_verified": true
+    },
+    {
+      "id": "cmp_northstack", "canonical_name": "Northstack", "official_domain": "northstack.example",
+      "aliases": ["Northstack Technologies"],
+      "uk_location_evidence": [{"claim": "Head office in Leeds", "source_url": "https://northstack.example/contact"}],
+      "board_provider": "ashby", "board_id": "northstack", "board_verified": true
+    },
+    {
+      "id": "cmp_tallyhive", "canonical_name": "Tallyhive", "official_domain": "tallyhive.example",
+      "aliases": [],
+      "uk_location_evidence": [{"claim": "Office in London (Shoreditch)", "source_url": "https://tallyhive.example/about"}],
+      "board_provider": "greenhouse", "board_id": "tallyhive", "board_verified": true
+    },
+    {
+      "id": "cmp_harbourline", "canonical_name": "Harbourline Health", "official_domain": "harbourline.example",
+      "aliases": ["Harbourline"],
+      "uk_location_evidence": [{"claim": "Office in Manchester", "source_url": "https://harbourline.example/about"}],
+      "board_provider": "ashby", "board_id": "harbourline", "board_verified": true
+    },
+    {
+      "id": "cmp_ledgerline", "canonical_name": "Ledgerline", "official_domain": "ledgerline.example",
+      "aliases": [],
+      "uk_location_evidence": [{"claim": "Office in Bristol", "source_url": "https://ledgerline.example/about"}],
+      "board_provider": "lever", "board_id": "ledgerline", "board_verified": true
+    },
+    {
+      "id": "cmp_kiln", "canonical_name": "Kiln Robotics", "official_domain": "kilnrobotics.example",
+      "aliases": ["Kiln"],
+      "uk_location_evidence": [{"claim": "Workshop in Leeds", "source_url": "https://kilnrobotics.example/contact"}],
+      "board_provider": "ashby", "board_id": "kiln", "board_verified": true
+    },
+    {
+      "id": "cmp_mossbank", "canonical_name": "Mossbank", "official_domain": "mossbank.example",
+      "aliases": ["Mossbank Payments"],
+      "uk_location_evidence": [{"claim": "UK company number listed in site footer", "source_url": "https://mossbank.example/"}],
+      "board_provider": "greenhouse", "board_id": "mossbank", "board_verified": true
+    },
+    {
+      "id": "cmp_ferrous", "canonical_name": "Ferrous Labs", "official_domain": "ferrouslabs.example",
+      "aliases": ["Ferrous Labs Ltd"],
+      "uk_location_evidence": [{"claim": "Registered office in Birmingham", "source_url": "https://ferrouslabs.example/legal"}],
+      "board_provider": "ashby", "board_id": "ferrouslabs", "board_verified": true
+    },
+    {
+      "id": "cmp_quaywise", "canonical_name": "Quaywise", "official_domain": "quaywise.example",
+      "aliases": ["Quaywise Ltd"],
+      "uk_location_evidence": [{"claim": "Registered office in Bristol", "source_url": "https://quaywise.example/legal"}],
+      "board_provider": "greenhouse", "board_id": "quaywise", "board_verified": true
+    },
+    {
+      "id": "cmp_pennant", "canonical_name": "Pennant Pay", "official_domain": "pennantpay.example",
+      "aliases": ["Pennant", "Pennant Pay Ltd"],
+      "uk_location_evidence": [{"claim": "Registered office in London", "source_url": "https://pennantpay.example/legal"}],
+      "board_provider": "lever", "board_id": "pennantpay", "board_verified": true
+    },
+    {
+      "id": "cmp_tallyhire", "canonical_name": "TallyHire", "official_domain": "tallyhire.example",
+      "aliases": ["Tally Hire"],
+      "uk_location_evidence": [{"claim": "Registered office in Leeds", "source_url": "https://tallyhire.example/legal"}],
+      "board_provider": "ashby", "board_id": "tallyhire", "board_verified": true
+    },
+    {
+      "id": "cmp_bracken", "canonical_name": "Bracken Fold", "official_domain": "brackenfold.example",
+      "aliases": ["Bracken Fold Energy"],
+      "uk_location_evidence": [{"claim": "Registered office in Edinburgh", "source_url": "https://brackenfold.example/legal"}],
+      "board_provider": "greenhouse", "board_id": "brackenfold", "board_verified": true
+    },
+    {
+      "id": "cmp_orbitry", "canonical_name": "Orbitry", "official_domain": "orbitry.example",
+      "aliases": ["Orbitry Space"],
+      "uk_location_evidence": [{"claim": "Registered office in Glasgow", "source_url": "https://orbitry.example/legal"}],
+      "board_provider": "ashby", "board_id": "orbitry", "board_verified": true
+    }
+  ],
+  "funding_events": [
+    {
+      "id": "fe_ledgerloop_a", "company_id": "cmp_ledgerloop", "announced_on": "2026-10-14", "stage": "Series A", "amount_text": "£12m",
+      "source_title": "Ledgerloop raises £12m Series A to rebuild reconciliation for UK lenders",
+      "source_url": "https://northern-ventures.example/news/ledgerloop-series-a",
+      "corroborating": [{"title": "Leeds fintech Ledgerloop closes £12m round", "url": "https://yorkshire-tech-news.example/2026/10/ledgerloop"}],
+      "observed_at": "2026-10-15T09:00:00Z",
+      "raw_text": "Northern Ventures is delighted to lead the £12m Series A in Ledgerloop, the Leeds-based reconciliation platform for UK lenders."
+    },
+    {
+      "id": "fe_brightwave_seed", "company_id": "cmp_brightwave", "announced_on": "2026-11-03", "stage": "Seed", "amount_text": "£3.5m",
+      "source_title": "Brightwave Analytics secures £3.5m seed round",
+      "source_url": "https://pennine-capital.example/portfolio/brightwave-seed",
+      "corroborating": [], "observed_at": "2026-11-04T08:30:00Z",
+      "raw_text": "Pennine Capital backs Brightwave Analytics, a Manchester marketing analytics startup, in a £3.5m seed round."
+    },
+    {
+      "id": "fe_quillpay_a", "company_id": "cmp_quillpay", "announced_on": "2026-09-22", "stage": "Series A", "amount_text": "£9m",
+      "source_title": "Quillpay raises £9m to expand its payments platform",
+      "source_url": "https://northern-ventures.example/news/quillpay-series-a",
+      "corroborating": [], "observed_at": "2026-09-23T10:00:00Z",
+      "raw_text": "Northern Ventures leads a £9m Series A in Quillpay, the Manchester payments infrastructure company."
+    },
+    {
+      "id": "fe_northstack_b", "company_id": "cmp_northstack", "announced_on": "2026-03-10", "stage": "Series B", "amount_text": "£30m",
+      "source_title": "Northstack lands £30m Series B",
+      "source_url": "https://pennine-capital.example/portfolio/northstack-series-b",
+      "corroborating": [], "observed_at": "2026-03-11T09:00:00Z",
+      "raw_text": "Pennine Capital joins Northstack's £30m Series B to scale its transaction processing platform."
+    },
+    {
+      "id": "fe_tallyhive_seed", "company_id": "cmp_tallyhive", "announced_on": "2026-10-30", "stage": "Seed", "amount_text": null,
+      "source_title": "Tallyhive announces seed funding",
+      "source_url": "https://northern-ventures.example/news/tallyhive-seed",
+      "corroborating": [], "observed_at": "2026-10-31T09:00:00Z",
+      "raw_text": "Tallyhive, which builds order and payment tooling for independent retailers, has raised an undisclosed seed round."
+    },
+    {
+      "id": "fe_harbourline_a", "company_id": "cmp_harbourline", "announced_on": "2026-11-12", "stage": "Series A", "amount_text": "£15m",
+      "source_title": "Harbourline Health raises £15m Series A",
+      "source_url": "https://pennine-capital.example/portfolio/harbourline-series-a",
+      "corroborating": [], "observed_at": "2026-11-13T09:00:00Z",
+      "raw_text": "Harbourline Health, the Manchester clinical scheduling company, raises a £15m Series A."
+    },
+    {
+      "id": "fe_ledgerline_seed", "company_id": "cmp_ledgerline", "announced_on": "2026-10-01", "stage": "Seed", "amount_text": "£2m",
+      "source_title": "Ledgerline raises £2m for SME bookkeeping",
+      "source_url": "https://northern-ventures.example/news/ledgerline-seed",
+      "corroborating": [], "observed_at": "2026-10-02T09:00:00Z",
+      "raw_text": "Ledgerline, a Bristol bookkeeping app for small businesses, raises £2m seed."
+    },
+    {
+      "id": "fe_kiln_preseed", "company_id": "cmp_kiln", "announced_on": "2026-11-20", "stage": "Pre-seed", "amount_text": "£1.2m",
+      "source_title": "Kiln Robotics raises £1.2m pre-seed",
+      "source_url": "https://pennine-capital.example/portfolio/kiln-pre-seed",
+      "corroborating": [], "observed_at": "2026-11-21T09:00:00Z",
+      "raw_text": "Kiln Robotics, building automated kilns for ceramics studios in Leeds, raises £1.2m pre-seed."
+    },
+    {
+      "id": "fe_mossbank_a", "company_id": "cmp_mossbank", "announced_on": "2026-10-05", "stage": null, "amount_text": "£7m",
+      "source_title": "Mossbank raises £7m",
+      "source_url": "https://northern-ventures.example/news/mossbank",
+      "corroborating": [], "observed_at": "2026-10-06T09:00:00Z",
+      "raw_text": "Mossbank, which moves money between UK businesses and their suppliers, has raised £7m."
+    },
+    {
+      "id": "fe_ferrous_a", "company_id": "cmp_ferrous", "announced_on": "2026-11-05", "stage": "Series A", "amount_text": "£9m",
+      "source_title": "Ferrous Labs raises £9m to bring computer vision to metal recycling",
+      "source_url": "https://midlands-capital.example/news/ferrous-labs-series-a",
+      "corroborating": [], "observed_at": "2026-11-05T09:00:00Z",
+      "raw_text": "Midlands Capital leads a £9m Series A in Ferrous Labs, the Birmingham computer-vision company grading scrap metal."
+    },
+    {
+      "id": "fe_quaywise_seed", "company_id": "cmp_quaywise", "announced_on": "2026-10-20", "stage": "Seed", "amount_text": "£2.5m",
+      "source_title": "Quaywise raises £2.5m seed for port slot booking",
+      "source_url": "https://south-west-angels.example/portfolio/quaywise-seed",
+      "corroborating": [], "observed_at": "2026-10-20T09:00:00Z",
+      "raw_text": "South West Angels backs Bristol freight start-up Quaywise with a £2.5m seed round."
+    },
+    {
+      "id": "fe_pennant_b", "company_id": "cmp_pennant", "announced_on": "2026-11-25", "stage": "Series B", "amount_text": "£40m",
+      "source_title": "Pennant Pay raises £40m Series B to fight card fraud",
+      "source_url": "https://london-fintech-wire.example/2026/11/pennant-pay-series-b",
+      "corroborating": [], "observed_at": "2026-11-25T09:00:00Z",
+      "raw_text": "London payments company Pennant Pay has raised a £40m Series B to expand its fraud and risk platform."
+    },
+    {
+      "id": "fe_tallyhire_seed", "company_id": "cmp_tallyhire", "announced_on": "2026-07-20", "stage": "Seed", "amount_text": "£1.8m",
+      "source_title": "TallyHire raises £1.8m to simplify hiring for small firms",
+      "source_url": "https://yorkshire-tech-news.example/2026/07/tallyhire-seed",
+      "corroborating": [], "observed_at": "2026-07-20T09:00:00Z",
+      "raw_text": "Leeds start-up TallyHire, which makes applicant-tracking software for small businesses, raises £1.8m."
+    },
+    {
+      "id": "fe_bracken_a", "company_id": "cmp_bracken", "announced_on": "2026-08-01", "stage": "Series A", "amount_text": "£7m",
+      "source_title": "Bracken Fold raises £7m for housing energy analytics",
+      "source_url": "https://scottish-growth-news.example/2026/08/bracken-fold",
+      "corroborating": [], "observed_at": "2026-08-01T09:00:00Z",
+      "raw_text": "Edinburgh's Bracken Fold raises £7m to help housing associations cut energy use."
+    },
+    {
+      "id": "fe_orbitry_seed", "company_id": "cmp_orbitry", "announced_on": "2026-11-14", "stage": "Seed", "amount_text": "£3m",
+      "source_title": "Orbitry raises £3m seed for satellite data tools",
+      "source_url": "https://scottish-growth-news.example/2026/11/orbitry-seed",
+      "corroborating": [], "observed_at": "2026-11-14T09:00:00Z",
+      "raw_text": "Glasgow space-data start-up Orbitry closes a £3m seed round."
+    }
+  ],
+  "vacancies": [
+    {
+      "id": "vac_ledgerloop_ledger_platform", "company_id": "cmp_ledgerloop",
+      "provider": "ashby", "provider_job_id": "a1f0-ledger-platform",
+      "source_url": "https://jobs.ashbyhq.example/ledgerloop/a1f0-ledger-platform",
+      "apply_url": "https://jobs.ashbyhq.example/ledgerloop/a1f0-ledger-platform/application",
+      "title": "Software Engineer, Ledger Platform",
+      "location_text": "Leeds, UK (Hybrid)", "workplace_type": "hybrid", "cities": ["Leeds"], "country": "GB",
+      "published_at": "2026-10-28T10:00:00Z", "published_at_reliable": true,
+      "first_seen_at": "2026-10-28T12:00:00Z", "last_seen_at": "2026-11-29T06:00:00Z", "status": "open",
+      "fixture_note": "Strong match under an unexpected title.",
+      "html": "<h2>About Ledgerloop</h2><p>Ledgerloop helps UK lenders know exactly where every pound is. We are a team of 40 based in Leeds.</p><h2>What you'll do</h2><ul><li>Reconcile transactions arriving from our Kafka event stream against bank statements and the double-entry ledger.</li><li>Build idempotent consumers so that every payment event is posted exactly once, even when partners resend.</li><li>Own the reliability of the ledger service: define SLOs, run on-call with the team, and lead blameless incident reviews.</li><li>Design how we replay and backfill event streams when upstream systems fail.</li></ul><h2>What we're looking for</h2><ul><li>Several years building backend services in Python, Go or Kotlin.</li><li>Experience with PostgreSQL and message brokers such as Kafka or RabbitMQ.</li><li>You care about correctness, observability and calm operations.</li></ul><h2>Where you'll work</h2><p>Hybrid: two days a week in our Leeds office.</p>"
+    },
+    {
+      "id": "vac_ledgerloop_frontend", "company_id": "cmp_ledgerloop",
+      "provider": "ashby", "provider_job_id": "a1f1-frontend",
+      "source_url": "https://jobs.ashbyhq.example/ledgerloop/a1f1-frontend",
+      "apply_url": "https://jobs.ashbyhq.example/ledgerloop/a1f1-frontend/application",
+      "title": "Senior Frontend Engineer",
+      "location_text": "Leeds, UK (Hybrid)", "workplace_type": "hybrid", "cities": ["Leeds"], "country": "GB",
+      "published_at": "2026-10-28T10:00:00Z", "published_at_reliable": true,
+      "first_seen_at": "2026-10-28T12:00:00Z", "last_seen_at": "2026-11-29T06:00:00Z", "status": "open",
+      "fixture_note": "Same company, wrong discipline.",
+      "html": "<h2>About Ledgerloop</h2><p>Ledgerloop helps UK lenders know exactly where every pound is. We are a team of 40 based in Leeds.</p><h2>The role</h2><p>Build the reconciliation workspace our customers use every day in React and TypeScript. You will work closely with design to make complex data tables fast and accessible.</p><h2>You have</h2><ul><li>Strong React and TypeScript experience.</li><li>An eye for accessible, keyboard-friendly interfaces.</li></ul>"
+    },
+    {
+      "id": "vac_brightwave_backend", "company_id": "cmp_brightwave",
+      "provider": "greenhouse", "provider_job_id": "4410021",
+      "source_url": "https://boards.greenhouse.example/brightwave/jobs/4410021",
+      "apply_url": "https://boards.greenhouse.example/brightwave/jobs/4410021#app",
+      "title": "Senior Backend Engineer",
+      "location_text": "Manchester (Hybrid)", "workplace_type": "hybrid", "cities": ["Manchester"], "country": "GB",
+      "published_at": "2026-11-10T09:00:00Z", "published_at_reliable": true,
+      "first_seen_at": "2026-11-10T11:00:00Z", "last_seen_at": "2026-11-29T06:00:00Z", "status": "open",
+      "fixture_note": "Near match: query keywords appear only in company boilerplate; the role itself is CRUD/reporting.",
+      "html": "<p><strong>About Brightwave</strong></p><p>Brightwave is the analytics platform for modern marketing teams. Our platform processes millions of transactions every day through an event-driven architecture, and reliability is at the heart of everything we do. Brightwave is event-driven, transaction-aware and reliability-obsessed.</p><p><strong>The role</strong></p><p>You will build and maintain the REST APIs behind our campaign dashboards, add new reporting endpoints and CSV exports, and extend our Django admin for the customer success team.</p><p><strong>Requirements</strong></p><ul><li>Strong Python and Django.</li><li>Comfortable writing SQL for reporting queries.</li></ul>"
+    },
+    {
+      "id": "vac_quillpay_platform", "company_id": "cmp_quillpay",
+      "provider": "lever", "provider_job_id": "7c9e-payments-platform",
+      "source_url": "https://jobs.lever.example/quillpay/7c9e-payments-platform",
+      "apply_url": "https://jobs.lever.example/quillpay/7c9e-payments-platform/apply",
+      "title": "Senior Platform Engineer, Payments",
+      "location_text": "Manchester, hybrid", "workplace_type": "hybrid", "cities": ["Manchester"], "country": "GB",
+      "published_at": "2026-09-30T09:00:00Z", "published_at_reliable": true,
+      "first_seen_at": "2026-09-30T12:00:00Z", "last_seen_at": "2026-10-20T06:00:00Z", "status": "open",
+      "fixture_note": "Stale: strong content but the last successful board check is 41 days before the as-of date.",
+      "html": "<h3>What you'll do</h3><p>Run the event-driven transaction processing pipeline behind Quillpay's payments platform. Improve reliability, throughput and settlement accuracy.</p><h3>About you</h3><p>Senior backend engineer with Kafka, Postgres and payments experience.</p>"
+    },
+    {
+      "id": "vac_northstack_txn", "company_id": "cmp_northstack",
+      "provider": "ashby", "provider_job_id": "b220-txn",
+      "source_url": "https://jobs.ashbyhq.example/northstack/b220-txn",
+      "apply_url": "https://jobs.ashbyhq.example/northstack/b220-txn/application",
+      "title": "Senior Backend Engineer, Transaction Processing",
+      "location_text": "Remote (UK)", "workplace_type": "remote", "cities": [], "country": "GB",
+      "published_at": "2026-11-02T09:00:00Z", "published_at_reliable": true,
+      "first_seen_at": "2026-11-02T12:00:00Z", "last_seen_at": "2026-11-29T06:00:00Z", "status": "open",
+      "fixture_note": "Outside the funding window: the round was announced in March 2026.",
+      "html": "<h2>The team</h2><p>Our transaction processing team runs the event-driven core that authorises and settles card transactions.</p><h2>Responsibilities</h2><ul><li>Scale transaction processing for peak volumes.</li><li>Improve reliability of our event-driven settlement services.</li></ul>"
+    },
+    {
+      "id": "vac_tallyhive_payments_london", "company_id": "cmp_tallyhive",
+      "provider": "greenhouse", "provider_job_id": "5520101",
+      "source_url": "https://boards.greenhouse.example/tallyhive/jobs/5520101",
+      "apply_url": "https://boards.greenhouse.example/tallyhive/jobs/5520101#app",
+      "title": "Senior Software Engineer, Payments Reliability",
+      "location_text": "London (Office-based)", "workplace_type": "onsite", "cities": ["London"], "country": "GB",
+      "published_at": "2026-11-05T09:00:00Z", "published_at_reliable": true,
+      "first_seen_at": "2026-11-05T12:00:00Z", "last_seen_at": "2026-11-29T06:00:00Z", "status": "open",
+      "fixture_note": "Location mismatch: office-based in London.",
+      "html": "<p><strong>What you'll do</strong></p><p>Keep our payment flows reliable: own transaction retries, idempotency keys and incident response for card and bank payments.</p><p><strong>Where</strong></p><p>Five days a week in our London office.</p>"
+    },
+    {
+      "id": "vac_tallyhive_backend_remote", "company_id": "cmp_tallyhive",
+      "provider": "greenhouse", "provider_job_id": "5520102",
+      "source_url": "https://boards.greenhouse.example/tallyhive/jobs/5520102",
+      "apply_url": "https://boards.greenhouse.example/tallyhive/jobs/5520102#app",
+      "title": "Backend Engineer (Remote, UK)",
+      "location_text": "Remote - United Kingdom", "workplace_type": "remote", "cities": [], "country": "GB",
+      "published_at": null, "published_at_reliable": false,
+      "first_seen_at": "2026-11-06T12:00:00Z", "last_seen_at": "2026-11-29T06:00:00Z", "status": "open",
+      "fixture_note": "Good match with ambiguous seniority and no publication date.",
+      "html": "<p><strong>What you'll work on</strong></p><p>Our order service emits events for every sale. You will build the consumers that turn those events into payouts, using the transactional outbox pattern so nothing is lost or processed twice.</p><p><strong>You might be a fit if</strong></p><ul><li>You have shipped backend services in production, at any level from mid to senior.</li><li>You have used queues or event streams.</li></ul>"
+    },
+    {
+      "id": "vac_harbourline_sre", "company_id": "cmp_harbourline",
+      "provider": "ashby", "provider_job_id": "c310-sre",
+      "source_url": "https://jobs.ashbyhq.example/harbourline/c310-sre",
+      "apply_url": "https://jobs.ashbyhq.example/harbourline/c310-sre/application",
+      "title": "Site Reliability Engineer",
+      "location_text": "Manchester, UK (Hybrid)", "workplace_type": "hybrid", "cities": ["Manchester"], "country": "GB",
+      "published_at": "2026-11-18T09:00:00Z", "published_at_reliable": true,
+      "first_seen_at": "2026-11-18T12:00:00Z", "last_seen_at": "2026-11-29T06:00:00Z", "status": "open",
+      "fixture_note": "Partial match: reliability work only.",
+      "html": "<h2>The role</h2><p>Own the reliability of the platform that books 2 million clinic appointments a month. Define SLOs, improve alerting, run incident response and capacity planning on Kubernetes.</p><h2>About you</h2><ul><li>Production experience with Kubernetes, Terraform and Prometheus.</li></ul>"
+    },
+    {
+      "id": "vac_harbourline_ds", "company_id": "cmp_harbourline",
+      "provider": "ashby", "provider_job_id": "c311-ds",
+      "source_url": "https://jobs.ashbyhq.example/harbourline/c311-ds",
+      "apply_url": "https://jobs.ashbyhq.example/harbourline/c311-ds/application",
+      "title": "Data Scientist",
+      "location_text": "Manchester, UK (Hybrid)", "workplace_type": "hybrid", "cities": ["Manchester"], "country": "GB",
+      "published_at": "2026-11-18T09:00:00Z", "published_at_reliable": true,
+      "first_seen_at": "2026-11-18T12:00:00Z", "last_seen_at": "2026-11-29T06:00:00Z", "status": "open",
+      "fixture_note": "Distractor.",
+      "html": "<h2>The role</h2><p>Forecast appointment demand and no-show risk for clinics. Work in Python with pandas and scikit-learn and present results to clinical teams.</p>"
+    },
+    {
+      "id": "vac_ledgerline_ae", "company_id": "cmp_ledgerline",
+      "provider": "lever", "provider_job_id": "d401-ae",
+      "source_url": "https://jobs.lever.example/ledgerline/d401-ae",
+      "apply_url": "https://jobs.lever.example/ledgerline/d401-ae/apply",
+      "title": "Account Executive",
+      "location_text": "Bristol", "workplace_type": "onsite", "cities": ["Bristol"], "country": "GB",
+      "published_at": "2026-10-10T09:00:00Z", "published_at_reliable": true,
+      "first_seen_at": "2026-10-10T12:00:00Z", "last_seen_at": "2026-11-29T06:00:00Z", "status": "open",
+      "fixture_note": "Similar company name to Ledgerloop; sales role.",
+      "html": "<p>Sell Ledgerline's bookkeeping app to accountants and small businesses across the South West. Own your pipeline from first call to signed contract.</p>"
+    },
+    {
+      "id": "vac_kiln_embedded", "company_id": "cmp_kiln",
+      "provider": "ashby", "provider_job_id": "e500-embedded",
+      "source_url": "https://jobs.ashbyhq.example/kiln/e500-embedded",
+      "apply_url": "https://jobs.ashbyhq.example/kiln/e500-embedded/application",
+      "title": "Senior Embedded Engineer",
+      "location_text": "Leeds (Hybrid)", "workplace_type": "hybrid", "cities": ["Leeds"], "country": "GB",
+      "published_at": "2026-11-22T09:00:00Z", "published_at_reliable": true,
+      "first_seen_at": "2026-11-22T12:00:00Z", "last_seen_at": "2026-11-29T06:00:00Z", "status": "open",
+      "fixture_note": "Distractor: senior, Leeds, wrong discipline.",
+      "html": "<p>Write firmware in C and Rust for our kiln controllers. Work with thermocouples, motor drivers and safety interlocks.</p>"
+    },
+    {
+      "id": "vac_kiln_event_pipeline", "company_id": "cmp_kiln",
+      "provider": "ashby", "provider_job_id": "e501-events",
+      "source_url": "https://jobs.ashbyhq.example/kiln/e501-events",
+      "apply_url": "https://jobs.ashbyhq.example/kiln/e501-events/application",
+      "title": "Backend Engineer, Event Pipeline",
+      "location_text": "Leeds (Hybrid)", "workplace_type": "hybrid", "cities": ["Leeds"], "country": "GB",
+      "published_at": "2026-11-22T09:00:00Z", "published_at_reliable": true,
+      "first_seen_at": "2026-11-22T12:00:00Z", "last_seen_at": "2026-11-27T06:00:00Z", "status": "closed",
+      "fixture_note": "Closed: missing from a successfully fetched complete board on 2026-11-29.",
+      "html": "<p>Build the event-driven pipeline that ingests telemetry from every kiln, with reliable delivery and replay.</p>"
+    },
+    {
+      "id": "vac_mossbank_settlement", "company_id": "cmp_mossbank",
+      "provider": "greenhouse", "provider_job_id": "6630001",
+      "source_url": "https://boards.greenhouse.example/mossbank/jobs/6630001",
+      "apply_url": "https://boards.greenhouse.example/mossbank/jobs/6630001#app",
+      "title": "Staff Engineer, Settlement Systems",
+      "location_text": null, "workplace_type": null, "cities": [], "country": null,
+      "published_at": "2026-10-20T09:00:00Z", "published_at_reliable": true,
+      "first_seen_at": "2026-10-20T12:00:00Z", "last_seen_at": "2026-11-29T06:00:00Z", "status": "open",
+      "fixture_note": "Relevant, but the posting states no location: location must stay unresolved, never confirmed. Long listing for chunking.",
+      "html": "<h2>About Mossbank</h2><p>Mossbank moves money between UK businesses and their suppliers. We settle tens of thousands of supplier payments every day for wholesalers, builders' merchants and food distributors. Since launching we have grown to process more than two billion pounds a year, and we are proud that our customers rarely think about us at all: payments simply arrive. We are a small team that values writing things down, reviewing each other's work kindly, and shipping in small increments.</p><p>Our customers range from family-run wholesalers to national distributors with thousands of suppliers. Many of them used to reconcile supplier payments by hand in spreadsheets, and the most common feedback we receive is that month-end now takes hours instead of days. We want to keep it that way as we grow.</p><h2>The role</h2><p>As a Staff Engineer on Settlement Systems you will set the technical direction for how money moves through Mossbank. Settlement runs as a set of event-driven services: payment instructions arrive as events, are validated, batched into bank files, and confirmed when the bank responds. You will make that flow faster, safer and easier to operate.</p><ul><li>Lead the redesign of batch settlement into a streaming, event-sourced model with clear guarantees about ordering and exactly-once effects.</li><li>Own reconciliation between our ledger and bank confirmations, including how we detect and repair breaks.</li><li>Raise the bar on reliability: error budgets, runbooks, chaos testing of bank connectivity, and calm incident response.</li><li>Mentor senior engineers and write design documents that the whole company can follow.</li></ul><h2>What you bring</h2><ul><li>A track record of leading the design of high-volume transaction processing systems.</li><li>Deep experience with distributed systems, message queues and relational databases.</li><li>Clear writing and a habit of making complex systems understandable.</li></ul><h2>Benefits</h2><ul><li>Generous equity in a growing company.</li><li>28 days holiday plus bank holidays.</li><li>A learning budget and a new laptop of your choice.</li></ul>"
+    },
+    {
+      "id": "vac_ferrous_platform", "company_id": "cmp_ferrous",
+      "provider": "ashby", "provider_job_id": "f101-platform",
+      "source_url": "https://jobs.ashbyhq.example/ferrouslabs/f101-platform",
+      "apply_url": "https://jobs.ashbyhq.example/ferrouslabs/f101-platform/application",
+      "title": "Platform Engineer",
+      "location_text": "Birmingham, UK (Hybrid)", "workplace_type": "hybrid", "cities": ["Birmingham"], "country": "GB",
+      "published_at": "2026-11-12T10:00:00Z", "published_at_reliable": true,
+      "first_seen_at": "2026-11-12T12:00:00Z", "last_seen_at": "2026-11-29T06:00:00Z", "status": "open",
+      "fixture_note": "Exact technologies: Terraform, Kubernetes.",
+      "html": "<h2>About Ferrous Labs</h2><p>Ferrous Labs uses computer vision to grade scrap metal at recycling yards across the UK.</p><h2>What you'll do</h2><ul><li>Run our AWS infrastructure as code with Terraform, and keep our Kubernetes clusters healthy.</li><li>Build the CI/CD pipelines in GitHub Actions that ship models and services to yards with patchy connectivity.</li><li>Join the on-call rota and improve our Prometheus and Grafana alerting.</li></ul><h2>You have</h2><ul><li>Production experience with Terraform, Kubernetes and AWS.</li><li>Comfort with Linux, networking and shell scripting.</li></ul>"
+    },
+    {
+      "id": "vac_ferrous_ml", "company_id": "cmp_ferrous",
+      "provider": "ashby", "provider_job_id": "f102-ml-vision",
+      "source_url": "https://jobs.ashbyhq.example/ferrouslabs/f102-ml-vision",
+      "apply_url": "https://jobs.ashbyhq.example/ferrouslabs/f102-ml-vision/application",
+      "title": "Machine Learning Engineer, Vision",
+      "location_text": "Birmingham, UK (Hybrid)", "workplace_type": "hybrid", "cities": ["Birmingham"], "country": "GB",
+      "published_at": "2026-11-12T10:00:00Z", "published_at_reliable": true,
+      "first_seen_at": "2026-11-12T12:00:00Z", "last_seen_at": "2026-11-29T06:00:00Z", "status": "open",
+      "fixture_note": "Real machine learning role.",
+      "html": "<h2>About Ferrous Labs</h2><p>Ferrous Labs uses computer vision to grade scrap metal at recycling yards across the UK.</p><h2>What you'll do</h2><ul><li>Train and evaluate image classification and segmentation models in PyTorch on millions of photos of scrap.</li><li>Build the training pipeline, from labelling to evaluation reports.</li><li>Serve models on edge devices within a 200 millisecond latency budget.</li></ul><h2>You have</h2><ul><li>Experience training deep learning models with PyTorch.</li><li>Sound evaluation habits: held-out test sets and error analysis.</li></ul>"
+    },
+    {
+      "id": "vac_ferrous_tools", "company_id": "cmp_ferrous",
+      "provider": "ashby", "provider_job_id": "f103-internal-tools",
+      "source_url": "https://jobs.ashbyhq.example/ferrouslabs/f103-internal-tools",
+      "apply_url": "https://jobs.ashbyhq.example/ferrouslabs/f103-internal-tools/application",
+      "title": "Senior Python Engineer, Internal Tools",
+      "location_text": "Birmingham, UK (Hybrid)", "workplace_type": "hybrid", "cities": ["Birmingham"], "country": "GB",
+      "published_at": "2026-11-12T10:00:00Z", "published_at_reliable": true,
+      "first_seen_at": "2026-11-12T12:00:00Z", "last_seen_at": "2026-11-29T06:00:00Z", "status": "open",
+      "fixture_note": "Boilerplate trap for machine-learning queries; a genuine match for Django queries.",
+      "html": "<h2>About Ferrous Labs</h2><p>Ferrous Labs is an AI-first company. Machine learning powers everything we do: our computer vision models grade millions of photos, our deep learning research team trains new models every week, and AI sits at the heart of the product.</p><h2>The role</h2><p>You will build the internal back-office tools our yard operations team uses: a Django admin for customer accounts, scheduled Celery jobs that import supplier spreadsheets, and simple dashboards for invoicing.</p><h2>Requirements</h2><ul><li>Strong Python and Django.</li><li>Experience with Celery or similar task queues.</li></ul>"
+    },
+    {
+      "id": "vac_ferrous_sre", "company_id": "cmp_ferrous",
+      "provider": "ashby", "provider_job_id": "f090-sre",
+      "source_url": "https://jobs.ashbyhq.example/ferrouslabs/f090-sre",
+      "apply_url": "https://jobs.ashbyhq.example/ferrouslabs/f090-sre/application",
+      "title": "Site Reliability Engineer",
+      "location_text": "Birmingham, UK (Hybrid)", "workplace_type": "hybrid", "cities": ["Birmingham"], "country": "GB",
+      "published_at": "2026-10-01T10:00:00Z", "published_at_reliable": true,
+      "first_seen_at": "2026-10-01T12:00:00Z", "last_seen_at": "2026-11-02T06:00:00Z", "status": "open",
+      "fixture_note": "Stale: last successful board check 2026-11-02.",
+      "html": "<h2>The role</h2><p>Own the reliability of the services that run in our recycling yards: SLOs, alerting and incident response on Kubernetes with Prometheus.</p>"
+    },
+    {
+      "id": "vac_quaywise_ios", "company_id": "cmp_quaywise",
+      "provider": "greenhouse", "provider_job_id": "q201-ios",
+      "source_url": "https://boards.greenhouse.example/quaywise/q201-ios",
+      "apply_url": "https://boards.greenhouse.example/quaywise/q201-ios/application",
+      "title": "iOS Engineer",
+      "location_text": "Bristol (Office-based)", "workplace_type": "onsite", "cities": ["Bristol"], "country": "GB",
+      "published_at": "2026-10-27T10:00:00Z", "published_at_reliable": true,
+      "first_seen_at": "2026-10-27T12:00:00Z", "last_seen_at": "2026-11-29T06:00:00Z", "status": "open",
+      "fixture_note": "Exact technologies: Swift, SwiftUI.",
+      "html": "<h2>The role</h2><p>Build the Quaywise app that hauliers use to book dock slots at UK ports. You will own our iOS app in Swift and SwiftUI, including offline sync for drivers with poor signal.</p><h2>You have</h2><ul><li>Shipped iOS apps with Swift and SwiftUI.</li><li>Experience with Core Data or another local store.</li></ul><h2>Where</h2><p>Four days a week in our Bristol office.</p>"
+    },
+    {
+      "id": "vac_quaywise_backend_go", "company_id": "cmp_quaywise",
+      "provider": "greenhouse", "provider_job_id": "q202-backend-go",
+      "source_url": "https://boards.greenhouse.example/quaywise/q202-backend-go",
+      "apply_url": "https://boards.greenhouse.example/quaywise/q202-backend-go/application",
+      "title": "Senior Backend Engineer (Go)",
+      "location_text": "Bristol, UK (Hybrid)", "workplace_type": "hybrid", "cities": ["Bristol"], "country": "GB",
+      "published_at": "2026-10-27T10:00:00Z", "published_at_reliable": true,
+      "first_seen_at": "2026-10-27T12:00:00Z", "last_seen_at": "2026-11-29T06:00:00Z", "status": "open",
+      "fixture_note": "Event sourcing in Go; multiple requirements.",
+      "html": "<h2>What you'll do</h2><ul><li>Design the booking service in Go that reserves dock slots at ports in real time.</li><li>Model bookings with event sourcing: every change is an event on NATS JetStream, and read models are rebuilt from the event log.</li><li>Expose gRPC APIs to the mobile app and partner systems, with PostgreSQL behind them.</li><li>Share on-call and keep booking latency low during peak arrivals.</li></ul><h2>You have</h2><ul><li>Several years of backend engineering, ideally in Go.</li><li>Experience with event-driven systems and message brokers.</li></ul>"
+    },
+    {
+      "id": "vac_pennant_fraud", "company_id": "cmp_pennant",
+      "provider": "lever", "provider_job_id": "p301-fraud-risk",
+      "source_url": "https://jobs.lever.example/pennantpay/p301-fraud-risk",
+      "apply_url": "https://jobs.lever.example/pennantpay/p301-fraud-risk/application",
+      "title": "Senior Engineer, Fraud and Risk",
+      "location_text": "London, UK (Hybrid)", "workplace_type": "hybrid", "cities": ["London"], "country": "GB",
+      "published_at": "2026-11-26T10:00:00Z", "published_at_reliable": true,
+      "first_seen_at": "2026-11-26T12:00:00Z", "last_seen_at": "2026-11-29T06:00:00Z", "status": "open",
+      "fixture_note": "Real-time card transaction processing with Kafka.",
+      "html": "<h2>About Pennant Pay</h2><p>Pennant Pay gives online merchants card payments with fraud protection built in.</p><h2>What you'll do</h2><ul><li>Score every card transaction for fraud in real time, as it streams through Kafka, using Kafka Streams and Apache Flink.</li><li>Keep the decision path under 50 milliseconds at p99 and degrade safely when a model or feature store is slow.</li><li>Work with data scientists to ship new risk rules and models without downtime.</li><li>Own the reliability of the risk service, including on-call and incident reviews.</li></ul><h2>You have</h2><ul><li>Senior experience building low-latency, event-driven backend systems in Java or Kotlin.</li><li>Hands-on Kafka experience.</li></ul><h2>Where</h2><p>Hybrid: three days a week in our London office.</p>"
+    },
+    {
+      "id": "vac_pennant_grad", "company_id": "cmp_pennant",
+      "provider": "lever", "provider_job_id": "p302-graduate",
+      "source_url": "https://jobs.lever.example/pennantpay/p302-graduate",
+      "apply_url": "https://jobs.lever.example/pennantpay/p302-graduate/application",
+      "title": "Graduate Software Engineer",
+      "location_text": "London, UK (Hybrid)", "workplace_type": "hybrid", "cities": ["London"], "country": "GB",
+      "published_at": "2026-11-26T10:00:00Z", "published_at_reliable": true,
+      "first_seen_at": "2026-11-26T12:00:00Z", "last_seen_at": "2026-11-29T06:00:00Z", "status": "open",
+      "fixture_note": "Junior role at a payments company (seniority).",
+      "html": "<h2>The programme</h2><p>Join our two-year graduate programme. You will rotate through the payments, fraud and merchant onboarding teams, pairing with senior engineers on real production work.</p><h2>You have</h2><ul><li>A degree or bootcamp in computer science or a related field, or equivalent self-taught experience.</li><li>Some Python, Java or Kotlin, and curiosity about how payments work.</li></ul><p>No professional experience required.</p>"
+    },
+    {
+      "id": "vac_tallyhire_fullstack", "company_id": "cmp_tallyhire",
+      "provider": "ashby", "provider_job_id": "t401-fullstack",
+      "source_url": "https://jobs.ashbyhq.example/tallyhire/t401-fullstack",
+      "apply_url": "https://jobs.ashbyhq.example/tallyhire/t401-fullstack/application",
+      "title": "Full-stack Engineer",
+      "location_text": "Leeds, UK (Hybrid)", "workplace_type": "hybrid", "cities": ["Leeds"], "country": "GB",
+      "published_at": "2026-08-05T10:00:00Z", "published_at_reliable": true,
+      "first_seen_at": "2026-08-05T12:00:00Z", "last_seen_at": "2026-11-29T06:00:00Z", "status": "open",
+      "fixture_note": "Similar company name to Tallyhive; round outside 90 days.",
+      "html": "<h2>About TallyHire</h2><p>TallyHire is applicant-tracking software for small businesses.</p><h2>The role</h2><p>Build features across our TypeScript stack: a Node.js API with PostgreSQL and a React front end. You will own features end to end, from database migrations to the interview-scheduling screens.</p><h2>You have</h2><ul><li>Professional experience with TypeScript, Node.js and React.</li></ul>"
+    },
+    {
+      "id": "vac_bracken_data", "company_id": "cmp_bracken",
+      "provider": "greenhouse", "provider_job_id": "b501-data-engineer",
+      "source_url": "https://boards.greenhouse.example/brackenfold/b501-data-engineer",
+      "apply_url": "https://boards.greenhouse.example/brackenfold/b501-data-engineer/application",
+      "title": "Data Engineer",
+      "location_text": "Edinburgh, UK (Hybrid)", "workplace_type": "hybrid", "cities": ["Edinburgh"], "country": "GB",
+      "published_at": "2026-08-20T10:00:00Z", "published_at_reliable": true,
+      "first_seen_at": "2026-08-20T12:00:00Z", "last_seen_at": "2026-11-28T06:00:00Z", "status": "open",
+      "fixture_note": "Exact technologies: dbt, Airflow, Snowflake.",
+      "html": "<h2>The role</h2><p>Build the data platform behind our energy-usage analytics for housing associations.</p><ul><li>Model data in Snowflake with dbt, and orchestrate batch jobs with Airflow.</li><li>Stream meter readings into the warehouse with Kafka Connect and change data capture.</li><li>Own data quality checks and the documentation analysts rely on.</li></ul><h2>You have</h2><ul><li>Experience with dbt, Airflow and SQL.</li></ul>"
+    },
+    {
+      "id": "vac_orbitry_security", "company_id": "cmp_orbitry",
+      "provider": "ashby", "provider_job_id": "o601-security",
+      "source_url": "https://jobs.ashbyhq.example/orbitry/o601-security",
+      "apply_url": "https://jobs.ashbyhq.example/orbitry/o601-security/application",
+      "title": "Security Engineer",
+      "location_text": "Glasgow, UK (Hybrid)", "workplace_type": "hybrid", "cities": ["Glasgow"], "country": "GB",
+      "published_at": null, "published_at_reliable": false,
+      "first_seen_at": "2026-11-16T12:00:00Z", "last_seen_at": "2026-11-29T06:00:00Z", "status": "open",
+      "fixture_note": "No publication date from the provider.",
+      "html": "<h2>What you'll do</h2><ul><li>Run threat modelling for new features and review designs for security risks.</li><li>Own our vulnerability management and penetration test programme.</li><li>Lead our SOC 2 and ISO 27001 work, and harden access control across AWS.</li></ul><h2>You have</h2><ul><li>Experience in application or cloud security.</li></ul>"
+    }
+  ]
+}

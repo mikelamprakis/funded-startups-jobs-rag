@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funded Startups Jobs RAG · replay</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip" href="#replay">Skip to the replay</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div>
+        <h1>Funded Startups Jobs RAG</h1>
+        <p class="sub">Replay one request through every retrieval stage and see what each one changed.</p>
+      </div>
+      <nav class="nav" aria-label="Pages">
+        <a href="/">Search</a>
+        <a href="/replay" aria-current="page">Replay</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form id="replay-form" class="search" novalidate>
+      <label for="q" class="label">Request to replay</label>
+      <textarea id="q" name="q" rows="3" required aria-describedby="q-help q-error"></textarea>
+      <p id="q-help" class="help">Runs BM25, Dense, Hybrid, Hybrid + expansion and Full one after another, so each
+        stage's time is its own. Labelled queries also get quality scores.</p>
+      <p id="q-error" class="error" role="alert" hidden></p>
+      <div class="picker">
+        <label for="labelled" class="help">Or pick a labelled query:</label>
+        <select id="labelled">
+          <option value="">Choose one…</option>
+        </select>
+      </div>
+      <div class="controls">
+        <label class="check"><input type="checkbox" id="unresolved" checked> Include jobs with unknown location</label>
+        <button type="submit" id="go" class="primary">Run replay</button>
+      </div>
+    </form>
+
+    <section id="replay" tabindex="-1" aria-live="polite" aria-busy="false"></section>
+  </main>
+
+  <footer class="wrap foot">
+    Demo data is synthetic: every company, round, URL and posting is invented (.example domains).
+    Funding timing alone does not show that a round caused a vacancy.
+  </footer>
+  <script src="/static/replay.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funded Startups Jobs RAG · search</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip" href="#results">Skip to results</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div>
+        <h1>Funded Startups Jobs RAG</h1>
+        <p class="sub">Jobs at recently funded UK startups, with the passages that explain each match.</p>
+      </div>
+      <p id="snapshot" class="snapshot" aria-live="polite">Loading snapshot…</p>
+      <nav class="nav" aria-label="Pages">
+        <a href="/" aria-current="page">Search</a>
+        <a href="/replay" id="replay-link">Replay</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form id="search-form" class="search" novalidate>
+      <label for="q" class="label">What are you looking for?</label>
+      <textarea id="q" name="q" rows="3" required
+        aria-describedby="q-help q-error">Find senior backend roles at startups that announced funding in the last 90 days. I want transaction processing, event-driven systems, or reliability work. UK remote or hybrid in Leeds or Manchester.</textarea>
+      <p id="q-help" class="help">Funding window, remote/hybrid/on-site and city names are applied as filters. Everything else is used for ranking.</p>
+      <p id="q-error" class="error" role="alert" hidden></p>
+
+      <div class="examples" aria-label="Example queries">
+        <span class="help">Try:</span>
+        <button type="button" class="chip" data-q="Find senior backend roles at startups that announced funding in the last 90 days. I want transaction processing, event-driven systems, or reliability work. UK remote or hybrid in Leeds or Manchester.">Example request</button>
+        <button type="button" class="chip" data-q="Reliability and incident response work, hybrid in Manchester, at companies that raised funding in the last 60 days">SRE in Manchester</button>
+        <button type="button" class="chip" data-q="Payments engineering jobs in London">Payments in London</button>
+        <button type="button" class="chip" data-q="Staff engineer settlement systems">Settlement (no filters)</button>
+      </div>
+
+      <div class="controls">
+        <fieldset class="modes" id="datasets">
+          <legend class="label">Data</legend>
+          <label><input type="radio" name="dataset" value="demo" checked> Demo (synthetic, fixed date)</label>
+          <label><input type="radio" name="dataset" value="live" disabled> Live (public sources, today)</label>
+        </fieldset>
+        <fieldset class="modes">
+          <legend class="label">Retrieval</legend>
+          <label><input type="radio" name="mode" value="bm25"> BM25</label>
+          <label><input type="radio" name="mode" value="dense"> Dense</label>
+          <label><input type="radio" name="mode" value="hybrid"> Hybrid (RRF)</label>
+          <label><input type="radio" name="mode" value="hybrid_expanded"> Hybrid + expansion</label>
+          <label><input type="radio" name="mode" value="full" checked> Full (reranked)</label>
+          <label><input type="radio" name="mode" value="compare"> Compare all</label>
+        </fieldset>
+        <label class="check"><input type="checkbox" id="unresolved" checked> Include jobs with unknown location</label>
+        <button type="submit" id="go" class="primary">Search</button>
+      </div>
+    </form>
+
+    <section id="results" tabindex="-1" aria-live="polite" aria-busy="false"></section>
+  </main>
+
+  <footer class="wrap foot">
+    Demo data is synthetic: every company, round, URL and posting is invented (.example domains).
+    Live data comes from public investor feeds and companies' own Ashby job boards; a company appears only
+    when its official site links to that board. Funding timing alone does not show that a round caused a vacancy.
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

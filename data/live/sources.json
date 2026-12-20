@@ -1,0 +1,26 @@
+{
+  "description": "Reviewed live sources. Coverage was checked on 2026-12-05 before choosing them; see docs/live-sources.md. 'pages' is how many feed pages (?paged=N) each refresh reads.",
+  "investor_feeds": [
+    {
+      "key": "seedcamp",
+      "name": "Seedcamp",
+      "feed_url": "https://seedcamp.com/feed/",
+      "notes": "London-based investor. Nearly every feed item is a portfolio round. Many companies are outside the UK, so UK location must come from each role, never from the investor.",
+      "pages": 3
+    },
+    {
+      "key": "balderton",
+      "name": "Balderton Capital",
+      "feed_url": "https://www.balderton.com/feed/",
+      "notes": "London-based investor with a European portfolio. The feed mixes 'Portfolio News' rounds with firm news, which is kept as not_a_round. Article pages sit behind a bot check, so only the RSS feed is read.",
+      "pages": 3
+    }
+  ],
+  "job_board": {
+    "provider": "ashby",
+    "api": "https://api.ashbyhq.com/posting-api/job-board/{board}",
+    "docs": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+    "notes": "Chosen after the coverage check: 13 of the 15 boards found for announced companies were on Ashby."
+  },
+  "scope": "Only roles with a UK location (primary or secondary), or remote roles that state no country, are ingested."
+}

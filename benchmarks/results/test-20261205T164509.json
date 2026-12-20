@@ -1,0 +1,6477 @@
+{
+  "run_at": "2026-12-05T16:45:09+00:00",
+  "duration_s": 128.4,
+  "split": "test",
+  "queries": 31,
+  "repeats": 3,
+  "warm": "yes: each (query, mode) ran once before timing; models loaded first",
+  "hardware": {
+    "platform": "macOS-14.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.12.11",
+    "cpu_count": 8,
+    "cpu": "Apple M3",
+    "ram_gb": 8.0,
+    "in_container": false
+  },
+  "frozen": {
+    "dataset": "demo",
+    "as_of": "2026-11-30",
+    "corpus_version": 2,
+    "corpus": "demo-v2",
+    "passages": 27,
+    "embedding": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "reranker": "cross-encoder/ms-marco-MiniLM-L6-v2@233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "expansion": "rules-v1 (deterministic, demo mode; no LLM)",
+    "candidate_depth": 50,
+    "rerank_depth": 30,
+    "rrf_k": 60,
+    "stale_after_days": 14,
+    "max_results": 10
+  },
+  "structured_facts": {
+    "filters_ok": 31,
+    "of": 31
+  },
+  "summary": {
+    "keyword": {
+      "label": "Title + keyword baseline",
+      "queries_scored": 25,
+      "recall@10": 0.98,
+      "ndcg@10": 0.912,
+      "ndcg@5": 0.887,
+      "precision@3": 0.386,
+      "mrr": 0.91,
+      "evidence_found": "20/20",
+      "leaked_queries": 0,
+      "empty_ok": "1/1",
+      "latency_ms": {
+        "p50": 31.0,
+        "p95": 66.1,
+        "runs": 93
+      },
+      "stage_p95_ms": {}
+    },
+    "bm25": {
+      "label": "BM25 only",
+      "queries_scored": 25,
+      "recall@10": 0.98,
+      "ndcg@10": 0.943,
+      "ndcg@5": 0.933,
+      "precision@3": 0.413,
+      "mrr": 0.953,
+      "evidence_found": "20/20",
+      "leaked_queries": 0,
+      "empty_ok": "1/1",
+      "latency_ms": {
+        "p50": 7.3,
+        "p95": 32.4,
+        "runs": 93
+      },
+      "stage_p95_ms": {
+        "expand": 0.0,
+        "filter_sql": 12.6,
+        "group_and_cards": 10.9,
+        "parse": 0.4,
+        "retrieve": 0.6,
+        "retrieve_bm25": 0.6,
+        "snapshot": 7.4
+      }
+    },
+    "dense": {
+      "label": "Dense only",
+      "queries_scored": 25,
+      "recall@10": 0.94,
+      "ndcg@10": 0.893,
+      "ndcg@5": 0.878,
+      "precision@3": 0.386,
+      "mrr": 0.924,
+      "evidence_found": "20/20",
+      "leaked_queries": 0,
+      "empty_ok": "1/1",
+      "latency_ms": {
+        "p50": 24.3,
+        "p95": 56.5,
+        "runs": 93
+      },
+      "stage_p95_ms": {
+        "expand": 0.0,
+        "filter_sql": 10.4,
+        "group_and_cards": 11.3,
+        "parse": 0.3,
+        "retrieve": 32.9,
+        "retrieve_dense": 32.8,
+        "snapshot": 11.0
+      }
+    },
+    "hybrid": {
+      "label": "Hybrid (RRF)",
+      "queries_scored": 25,
+      "recall@10": 0.96,
+      "ndcg@10": 0.95,
+      "ndcg@5": 0.943,
+      "precision@3": 0.4,
+      "mrr": 0.97,
+      "evidence_found": "20/20",
+      "leaked_queries": 0,
+      "empty_ok": "1/1",
+      "latency_ms": {
+        "p50": 24.0,
+        "p95": 59.4,
+        "runs": 93
+      },
+      "stage_p95_ms": {
+        "expand": 0.0,
+        "filter_sql": 11.3,
+        "fuse": 0.2,
+        "group_and_cards": 12.9,
+        "parse": 0.7,
+        "retrieve": 30.5,
+        "retrieve_bm25": 0.5,
+        "retrieve_dense": 30.3,
+        "snapshot": 12.9
+      }
+    },
+    "hybrid_expanded": {
+      "label": "Hybrid + expansion",
+      "queries_scored": 25,
+      "recall@10": 0.96,
+      "ndcg@10": 0.933,
+      "ndcg@5": 0.925,
+      "precision@3": 0.4,
+      "mrr": 0.95,
+      "evidence_found": "20/20",
+      "leaked_queries": 0,
+      "empty_ok": "1/1",
+      "latency_ms": {
+        "p50": 33.4,
+        "p95": 110.2,
+        "runs": 93
+      },
+      "stage_p95_ms": {
+        "expand": 0.1,
+        "filter_sql": 15.1,
+        "fuse": 0.2,
+        "group_and_cards": 11.8,
+        "parse": 0.3,
+        "retrieve": 80.9,
+        "retrieve_bm25": 1.1,
+        "retrieve_dense": 71.2,
+        "snapshot": 5.9
+      }
+    },
+    "full": {
+      "label": "Full (reranked)",
+      "queries_scored": 25,
+      "recall@10": 0.98,
+      "ndcg@10": 0.952,
+      "ndcg@5": 0.944,
+      "precision@3": 0.413,
+      "mrr": 0.96,
+      "evidence_found": "20/20",
+      "leaked_queries": 0,
+      "empty_ok": "1/1",
+      "latency_ms": {
+        "p50": 748.2,
+        "p95": 1857.6,
+        "runs": 93
+      },
+      "stage_p95_ms": {
+        "expand": 0.3,
+        "filter_sql": 24.5,
+        "fuse": 0.3,
+        "group_and_cards": 80.9,
+        "parse": 1.6,
+        "rerank": 1467.8,
+        "retrieve": 306.2,
+        "retrieve_bm25": 4.7,
+        "retrieve_dense": 305.2,
+        "snapshot": 23.0
+      }
+    }
+  },
+  "per_query": [
+    {
+      "id": "q-kafka-reconciliation",
+      "categories": [
+        "hidden title match",
+        "exact technology",
+        "boilerplate trap"
+      ],
+      "has_relevant": true,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_ledgerloop_ledger_platform",
+            "vac_tallyhive_backend_remote",
+            "vac_brightwave_backend",
+            "vac_northstack_txn",
+            "vac_pennant_fraud",
+            "vac_quaywise_backend_go",
+            "vac_mossbank_settlement",
+            "vac_tallyhive_payments_london",
+            "vac_bracken_data",
+            "vac_pennant_grad"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.956,
+          "ndcg@5": 0.866,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ledgerloop_ledger_platform",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_ledgerloop_ledger_platform",
+            "vac_pennant_fraud",
+            "vac_tallyhive_backend_remote",
+            "vac_bracken_data",
+            "vac_mossbank_settlement",
+            "vac_quaywise_backend_go",
+            "vac_northstack_txn",
+            "vac_brightwave_backend",
+            "vac_tallyhive_payments_london",
+            "vac_pennant_grad"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.948,
+          "ndcg@5": 0.918,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ledgerloop_ledger_platform",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_tallyhive_backend_remote",
+            "vac_quaywise_backend_go",
+            "vac_ledgerloop_ledger_platform",
+            "vac_bracken_data",
+            "vac_mossbank_settlement",
+            "vac_northstack_txn",
+            "vac_pennant_fraud",
+            "vac_brightwave_backend",
+            "vac_harbourline_sre",
+            "vac_ledgerloop_frontend"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.755,
+          "ndcg@5": 0.74,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ledgerloop_ledger_platform",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_tallyhive_backend_remote",
+            "vac_ledgerloop_ledger_platform",
+            "vac_bracken_data",
+            "vac_pennant_fraud",
+            "vac_quaywise_backend_go",
+            "vac_mossbank_settlement",
+            "vac_northstack_txn",
+            "vac_brightwave_backend",
+            "vac_tallyhive_payments_london",
+            "vac_harbourline_sre"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.835,
+          "ndcg@5": 0.735,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ledgerloop_ledger_platform",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_tallyhive_backend_remote",
+            "vac_ledgerloop_ledger_platform",
+            "vac_pennant_fraud",
+            "vac_quaywise_backend_go",
+            "vac_mossbank_settlement",
+            "vac_bracken_data",
+            "vac_northstack_txn",
+            "vac_brightwave_backend",
+            "vac_tallyhive_payments_london",
+            "vac_harbourline_sre"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.852,
+          "ndcg@5": 0.848,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ledgerloop_ledger_platform",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Backend engineer reconciling payments from a Kafka event stream.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "Backend engineer reconciling card transactions, payouts and money movement from a Kafka event stream.",
+              "source": "payments",
+              "replaced": "payments"
+            },
+            {
+              "id": "q2",
+              "text": "server-side services and APIs engineer reconciling payments from a Kafka event stream.",
+              "source": "backend",
+              "replaced": "Backend"
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_ledgerloop_ledger_platform",
+            "vac_pennant_fraud",
+            "vac_tallyhive_backend_remote",
+            "vac_northstack_txn",
+            "vac_quaywise_backend_go",
+            "vac_bracken_data",
+            "vac_mossbank_settlement",
+            "vac_brightwave_backend",
+            "vac_tallyhive_payments_london",
+            "vac_ledgerloop_frontend"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.945,
+          "ndcg@5": 0.887,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ledgerloop_ledger_platform",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Backend engineer reconciling payments from a Kafka event stream.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "Backend engineer reconciling card transactions, payouts and money movement from a Kafka event stream.",
+              "source": "payments",
+              "replaced": "payments"
+            },
+            {
+              "id": "q2",
+              "text": "server-side services and APIs engineer reconciling payments from a Kafka event stream.",
+              "source": "backend",
+              "replaced": "Backend"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-terraform-kubernetes",
+      "categories": [
+        "exact technology",
+        "stale role"
+      ],
+      "has_relevant": true,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_ferrous_platform",
+            "vac_ledgerloop_ledger_platform",
+            "vac_harbourline_sre",
+            "vac_bracken_data",
+            "vac_brightwave_backend",
+            "vac_ferrous_ml",
+            "vac_ferrous_tools",
+            "vac_ledgerloop_frontend",
+            "vac_mossbank_settlement",
+            "vac_orbitry_security"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.956,
+          "ndcg@5": 0.956,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ferrous_platform",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_harbourline_sre",
+            "vac_ferrous_platform",
+            "vac_bracken_data",
+            "vac_brightwave_backend",
+            "vac_ledgerloop_ledger_platform",
+            "vac_pennant_grad",
+            "vac_mossbank_settlement",
+            "vac_orbitry_security",
+            "vac_tallyhire_fullstack",
+            "vac_pennant_fraud"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.834,
+          "ndcg@5": 0.834,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ferrous_platform",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_ferrous_platform",
+            "vac_harbourline_sre",
+            "vac_bracken_data",
+            "vac_mossbank_settlement",
+            "vac_kiln_embedded",
+            "vac_pennant_grad",
+            "vac_orbitry_security",
+            "vac_tallyhive_backend_remote",
+            "vac_ledgerloop_frontend",
+            "vac_northstack_txn"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ferrous_platform",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_ferrous_platform",
+            "vac_harbourline_sre",
+            "vac_bracken_data",
+            "vac_mossbank_settlement",
+            "vac_pennant_grad",
+            "vac_orbitry_security",
+            "vac_brightwave_backend",
+            "vac_ledgerloop_ledger_platform",
+            "vac_kiln_embedded",
+            "vac_ledgerloop_frontend"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ferrous_platform",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_ferrous_platform",
+            "vac_harbourline_sre",
+            "vac_bracken_data",
+            "vac_mossbank_settlement",
+            "vac_pennant_grad",
+            "vac_orbitry_security",
+            "vac_brightwave_backend",
+            "vac_ledgerloop_ledger_platform",
+            "vac_kiln_embedded",
+            "vac_ledgerloop_frontend"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ferrous_platform",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Platform engineer with Terraform and Kubernetes experience.",
+              "source": "original",
+              "replaced": null
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_ferrous_platform",
+            "vac_harbourline_sre",
+            "vac_bracken_data",
+            "vac_ledgerloop_ledger_platform",
+            "vac_brightwave_backend",
+            "vac_mossbank_settlement",
+            "vac_tallyhire_fullstack",
+            "vac_ferrous_tools",
+            "vac_pennant_grad",
+            "vac_quaywise_ios"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ferrous_platform",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Platform engineer with Terraform and Kubernetes experience.",
+              "source": "original",
+              "replaced": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-dbt-airflow",
+      "categories": [
+        "exact technology"
+      ],
+      "has_relevant": true,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_bracken_data",
+            "vac_ledgerloop_frontend",
+            "vac_ledgerloop_ledger_platform",
+            "vac_pennant_fraud",
+            "vac_quaywise_ios",
+            "vac_brightwave_backend",
+            "vac_ferrous_ml",
+            "vac_ferrous_platform",
+            "vac_ferrous_tools",
+            "vac_harbourline_ds"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_bracken_data",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_bracken_data",
+            "vac_ledgerloop_frontend",
+            "vac_harbourline_ds",
+            "vac_quaywise_ios",
+            "vac_ledgerloop_ledger_platform",
+            "vac_pennant_fraud",
+            "vac_kiln_embedded",
+            "vac_pennant_grad",
+            "vac_mossbank_settlement",
+            "vac_quaywise_backend_go"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_bracken_data",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_bracken_data",
+            "vac_mossbank_settlement",
+            "vac_kiln_embedded",
+            "vac_northstack_txn",
+            "vac_brightwave_backend",
+            "vac_ledgerloop_ledger_platform",
+            "vac_harbourline_ds",
+            "vac_ledgerloop_frontend",
+            "vac_quaywise_backend_go",
+            "vac_tallyhive_backend_remote"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_bracken_data",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_bracken_data",
+            "vac_ledgerloop_frontend",
+            "vac_harbourline_ds",
+            "vac_kiln_embedded",
+            "vac_mossbank_settlement",
+            "vac_ledgerloop_ledger_platform",
+            "vac_northstack_txn",
+            "vac_quaywise_backend_go",
+            "vac_pennant_grad",
+            "vac_pennant_fraud"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_bracken_data",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_bracken_data",
+            "vac_ledgerloop_frontend",
+            "vac_harbourline_ds",
+            "vac_kiln_embedded",
+            "vac_mossbank_settlement",
+            "vac_ledgerloop_ledger_platform",
+            "vac_northstack_txn",
+            "vac_quaywise_backend_go",
+            "vac_pennant_grad",
+            "vac_pennant_fraud"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_bracken_data",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Data engineer who knows dbt and Airflow.",
+              "source": "original",
+              "replaced": null
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_bracken_data",
+            "vac_ledgerloop_frontend",
+            "vac_mossbank_settlement",
+            "vac_tallyhive_payments_london",
+            "vac_ledgerloop_ledger_platform",
+            "vac_harbourline_sre",
+            "vac_northstack_txn",
+            "vac_pennant_fraud",
+            "vac_quaywise_ios",
+            "vac_tallyhive_backend_remote"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_bracken_data",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Data engineer who knows dbt and Airflow.",
+              "source": "original",
+              "replaced": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-dbt-airflow-90-days",
+      "categories": [
+        "exact technology",
+        "funding window",
+        "no eligible match"
+      ],
+      "has_relevant": false,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": 90,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": 90,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_ledgerloop_frontend",
+            "vac_quaywise_ios",
+            "vac_ferrous_tools",
+            "vac_mossbank_settlement",
+            "vac_pennant_fraud",
+            "vac_brightwave_backend",
+            "vac_ferrous_ml",
+            "vac_ferrous_platform",
+            "vac_harbourline_ds",
+            "vac_harbourline_sre"
+          ],
+          "recall@10": null,
+          "ndcg@10": null,
+          "ndcg@5": null,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_quaywise_ios",
+            "vac_ledgerloop_frontend",
+            "vac_harbourline_ds",
+            "vac_pennant_fraud",
+            "vac_ferrous_tools",
+            "vac_tallyhive_backend_remote",
+            "vac_harbourline_sre",
+            "vac_ferrous_platform",
+            "vac_ferrous_ml",
+            "vac_brightwave_backend"
+          ],
+          "recall@10": null,
+          "ndcg@10": null,
+          "ndcg@5": null,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_mossbank_settlement",
+            "vac_harbourline_ds",
+            "vac_brightwave_backend",
+            "vac_quaywise_backend_go",
+            "vac_kiln_embedded",
+            "vac_tallyhive_backend_remote",
+            "vac_ledgerloop_frontend",
+            "vac_ledgerloop_ledger_platform",
+            "vac_harbourline_sre",
+            "vac_orbitry_security"
+          ],
+          "recall@10": null,
+          "ndcg@10": null,
+          "ndcg@5": null,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_harbourline_ds",
+            "vac_ledgerloop_frontend",
+            "vac_tallyhive_backend_remote",
+            "vac_mossbank_settlement",
+            "vac_brightwave_backend",
+            "vac_quaywise_ios",
+            "vac_harbourline_sre",
+            "vac_ferrous_tools",
+            "vac_kiln_embedded",
+            "vac_pennant_fraud"
+          ],
+          "recall@10": null,
+          "ndcg@10": null,
+          "ndcg@5": null,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_harbourline_ds",
+            "vac_ledgerloop_frontend",
+            "vac_tallyhive_backend_remote",
+            "vac_mossbank_settlement",
+            "vac_brightwave_backend",
+            "vac_quaywise_ios",
+            "vac_harbourline_sre",
+            "vac_ferrous_tools",
+            "vac_kiln_embedded",
+            "vac_pennant_fraud"
+          ],
+          "recall@10": null,
+          "ndcg@10": null,
+          "ndcg@5": null,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Data engineer roles using dbt and Airflow.",
+              "source": "original",
+              "replaced": null
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_mossbank_settlement",
+            "vac_ledgerloop_frontend",
+            "vac_harbourline_sre",
+            "vac_quaywise_ios",
+            "vac_harbourline_ds",
+            "vac_tallyhive_backend_remote",
+            "vac_ferrous_tools",
+            "vac_tallyhive_payments_london",
+            "vac_pennant_fraud",
+            "vac_brightwave_backend"
+          ],
+          "recall@10": null,
+          "ndcg@10": null,
+          "ndcg@5": null,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Data engineer roles using dbt and Airflow.",
+              "source": "original",
+              "replaced": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-tallyhive-backend",
+      "categories": [
+        "similar company name"
+      ],
+      "has_relevant": true,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_brightwave_backend",
+            "vac_northstack_txn",
+            "vac_quaywise_backend_go",
+            "vac_tallyhive_backend_remote",
+            "vac_bracken_data",
+            "vac_ferrous_tools",
+            "vac_ledgerloop_ledger_platform",
+            "vac_pennant_fraud",
+            "vac_ferrous_ml",
+            "vac_ferrous_platform"
+          ],
+          "recall@10": 0.5,
+          "ndcg@10": 0.339,
+          "ndcg@5": 0.339,
+          "precision@3": 0.0,
+          "first_relevant_rank": 4,
+          "reciprocal_rank": 0.25,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_bracken_data",
+            "vac_ferrous_tools",
+            "vac_tallyhive_backend_remote",
+            "vac_quaywise_backend_go",
+            "vac_northstack_txn",
+            "vac_brightwave_backend",
+            "vac_pennant_fraud",
+            "vac_ledgerloop_ledger_platform",
+            "vac_kiln_embedded",
+            "vac_pennant_grad"
+          ],
+          "recall@10": 0.5,
+          "ndcg@10": 0.394,
+          "ndcg@5": 0.394,
+          "precision@3": 0.333,
+          "first_relevant_rank": 3,
+          "reciprocal_rank": 0.333,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_tallyhire_fullstack",
+            "vac_tallyhive_backend_remote",
+            "vac_quaywise_backend_go",
+            "vac_mossbank_settlement",
+            "vac_kiln_embedded",
+            "vac_northstack_txn",
+            "vac_brightwave_backend",
+            "vac_ledgerloop_frontend",
+            "vac_bracken_data",
+            "vac_ledgerloop_ledger_platform"
+          ],
+          "recall@10": 0.5,
+          "ndcg@10": 0.497,
+          "ndcg@5": 0.497,
+          "precision@3": 0.333,
+          "first_relevant_rank": 2,
+          "reciprocal_rank": 0.5,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_tallyhive_backend_remote",
+            "vac_quaywise_backend_go",
+            "vac_bracken_data",
+            "vac_northstack_txn",
+            "vac_ferrous_tools",
+            "vac_brightwave_backend",
+            "vac_kiln_embedded",
+            "vac_mossbank_settlement",
+            "vac_tallyhire_fullstack",
+            "vac_ledgerloop_ledger_platform"
+          ],
+          "recall@10": 0.5,
+          "ndcg@10": 0.787,
+          "ndcg@5": 0.787,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_quaywise_backend_go",
+            "vac_tallyhive_backend_remote",
+            "vac_tallyhire_fullstack",
+            "vac_bracken_data",
+            "vac_ferrous_tools",
+            "vac_brightwave_backend",
+            "vac_northstack_txn",
+            "vac_kiln_embedded",
+            "vac_mossbank_settlement",
+            "vac_ledgerloop_ledger_platform"
+          ],
+          "recall@10": 0.5,
+          "ndcg@10": 0.497,
+          "ndcg@5": 0.497,
+          "precision@3": 0.333,
+          "first_relevant_rank": 2,
+          "reciprocal_rank": 0.5,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Backend engineering jobs at Tallyhive.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "server-side services and APIs engineering jobs at Tallyhive.",
+              "source": "backend",
+              "replaced": "Backend"
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_tallyhive_backend_remote",
+            "vac_northstack_txn",
+            "vac_tallyhire_fullstack",
+            "vac_quaywise_backend_go",
+            "vac_brightwave_backend",
+            "vac_ledgerloop_ledger_platform",
+            "vac_ledgerloop_frontend",
+            "vac_ferrous_tools",
+            "vac_pennant_fraud",
+            "vac_bracken_data"
+          ],
+          "recall@10": 0.5,
+          "ndcg@10": 0.787,
+          "ndcg@5": 0.787,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Backend engineering jobs at Tallyhive.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "server-side services and APIs engineering jobs at Tallyhive.",
+              "source": "backend",
+              "replaced": "Backend"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-ledgerline-roles",
+      "categories": [
+        "similar company name"
+      ],
+      "has_relevant": true,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_bracken_data",
+            "vac_brightwave_backend",
+            "vac_ferrous_tools",
+            "vac_harbourline_ds",
+            "vac_harbourline_sre",
+            "vac_ledgerline_ae",
+            "vac_ledgerloop_frontend",
+            "vac_mossbank_settlement",
+            "vac_quaywise_ios",
+            "vac_tallyhire_fullstack"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.356,
+          "ndcg@5": 0.0,
+          "precision@3": 0.0,
+          "first_relevant_rank": 6,
+          "reciprocal_rank": 0.167,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_ledgerline_ae",
+            "vac_harbourline_ds",
+            "vac_harbourline_sre",
+            "vac_tallyhire_fullstack",
+            "vac_bracken_data",
+            "vac_quaywise_ios",
+            "vac_ledgerloop_frontend",
+            "vac_brightwave_backend",
+            "vac_ferrous_tools",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_ledgerline_ae",
+            "vac_ledgerloop_ledger_platform",
+            "vac_ledgerloop_frontend",
+            "vac_ferrous_tools",
+            "vac_harbourline_ds",
+            "vac_mossbank_settlement",
+            "vac_northstack_txn",
+            "vac_tallyhive_backend_remote",
+            "vac_pennant_fraud",
+            "vac_harbourline_sre"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_ledgerline_ae",
+            "vac_harbourline_ds",
+            "vac_ledgerloop_frontend",
+            "vac_ferrous_tools",
+            "vac_harbourline_sre",
+            "vac_mossbank_settlement",
+            "vac_tallyhire_fullstack",
+            "vac_quaywise_ios",
+            "vac_bracken_data",
+            "vac_brightwave_backend"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_ledgerline_ae",
+            "vac_harbourline_ds",
+            "vac_ledgerloop_frontend",
+            "vac_ferrous_tools",
+            "vac_harbourline_sre",
+            "vac_mossbank_settlement",
+            "vac_tallyhire_fullstack",
+            "vac_quaywise_ios",
+            "vac_bracken_data",
+            "vac_brightwave_backend"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Open roles at Ledgerline.",
+              "source": "original",
+              "replaced": null
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_ledgerloop_frontend",
+            "vac_ledgerline_ae",
+            "vac_ledgerloop_ledger_platform",
+            "vac_mossbank_settlement",
+            "vac_harbourline_sre",
+            "vac_bracken_data",
+            "vac_quaywise_ios",
+            "vac_tallyhire_fullstack",
+            "vac_northstack_txn",
+            "vac_harbourline_ds"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.631,
+          "ndcg@5": 0.631,
+          "precision@3": 0.333,
+          "first_relevant_rank": 2,
+          "reciprocal_rank": 0.5,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Open roles at Ledgerline.",
+              "source": "original",
+              "replaced": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-ml-deep-learning",
+      "categories": [
+        "boilerplate trap"
+      ],
+      "has_relevant": true,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_ferrous_ml",
+            "vac_ferrous_tools",
+            "vac_mossbank_settlement",
+            "vac_bracken_data",
+            "vac_ferrous_platform",
+            "vac_orbitry_security",
+            "vac_pennant_fraud",
+            "vac_quaywise_backend_go",
+            "vac_brightwave_backend",
+            "vac_harbourline_sre"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.917,
+          "ndcg@5": 0.917,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ferrous_ml",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_ferrous_ml",
+            "vac_ferrous_tools",
+            "vac_mossbank_settlement",
+            "vac_harbourline_ds",
+            "vac_quaywise_backend_go",
+            "vac_orbitry_security",
+            "vac_pennant_fraud",
+            "vac_bracken_data",
+            "vac_ferrous_platform",
+            "vac_kiln_embedded"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.974,
+          "ndcg@5": 0.974,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ferrous_ml",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_ferrous_ml",
+            "vac_bracken_data",
+            "vac_mossbank_settlement",
+            "vac_ferrous_tools",
+            "vac_kiln_embedded",
+            "vac_pennant_grad",
+            "vac_harbourline_ds",
+            "vac_quaywise_backend_go",
+            "vac_orbitry_security",
+            "vac_harbourline_sre"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.961,
+          "ndcg@5": 0.917,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ferrous_ml",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_ferrous_ml",
+            "vac_ferrous_tools",
+            "vac_mossbank_settlement",
+            "vac_bracken_data",
+            "vac_harbourline_ds",
+            "vac_quaywise_backend_go",
+            "vac_kiln_embedded",
+            "vac_orbitry_security",
+            "vac_pennant_grad",
+            "vac_ferrous_platform"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.968,
+          "ndcg@5": 0.968,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ferrous_ml",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_ferrous_ml",
+            "vac_ferrous_tools",
+            "vac_bracken_data",
+            "vac_mossbank_settlement",
+            "vac_quaywise_backend_go",
+            "vac_orbitry_security",
+            "vac_harbourline_ds",
+            "vac_kiln_embedded",
+            "vac_pennant_grad",
+            "vac_pennant_fraud"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.961,
+          "ndcg@5": 0.917,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ferrous_ml",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Machine learning engineer training deep learning models.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "training, evaluating and serving models engineer training deep learning models.",
+              "source": "machine-learning",
+              "replaced": "Machine learning"
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_ferrous_ml",
+            "vac_ferrous_tools",
+            "vac_mossbank_settlement",
+            "vac_pennant_grad",
+            "vac_bracken_data",
+            "vac_harbourline_sre",
+            "vac_ferrous_platform",
+            "vac_orbitry_security",
+            "vac_tallyhire_fullstack",
+            "vac_quaywise_backend_go"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.917,
+          "ndcg@5": 0.917,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ferrous_ml",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Machine learning engineer training deep learning models.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "training, evaluating and serving models engineer training deep learning models.",
+              "source": "machine-learning",
+              "replaced": "Machine learning"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-django-internal-tools",
+      "categories": [
+        "exact technology",
+        "boilerplate trap"
+      ],
+      "has_relevant": true,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_ferrous_tools",
+            "vac_brightwave_backend",
+            "vac_ledgerloop_ledger_platform",
+            "vac_bracken_data",
+            "vac_ferrous_ml",
+            "vac_ferrous_platform",
+            "vac_harbourline_ds",
+            "vac_ledgerloop_frontend",
+            "vac_pennant_fraud",
+            "vac_pennant_grad"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ferrous_tools",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_ferrous_tools",
+            "vac_brightwave_backend",
+            "vac_harbourline_ds",
+            "vac_ledgerloop_ledger_platform",
+            "vac_pennant_grad",
+            "vac_tallyhire_fullstack",
+            "vac_bracken_data",
+            "vac_quaywise_ios",
+            "vac_tallyhive_backend_remote",
+            "vac_ledgerloop_frontend"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ferrous_tools",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_ferrous_tools",
+            "vac_harbourline_ds",
+            "vac_ledgerloop_frontend",
+            "vac_kiln_embedded",
+            "vac_tallyhire_fullstack",
+            "vac_ledgerloop_ledger_platform",
+            "vac_orbitry_security",
+            "vac_mossbank_settlement",
+            "vac_quaywise_backend_go",
+            "vac_ferrous_ml"
+          ],
+          "recall@10": 0.5,
+          "ndcg@10": 0.787,
+          "ndcg@5": 0.787,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ferrous_tools",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_ferrous_tools",
+            "vac_harbourline_ds",
+            "vac_ledgerloop_ledger_platform",
+            "vac_tallyhire_fullstack",
+            "vac_brightwave_backend",
+            "vac_ledgerloop_frontend",
+            "vac_pennant_grad",
+            "vac_ferrous_ml",
+            "vac_bracken_data",
+            "vac_quaywise_ios"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.918,
+          "ndcg@5": 0.918,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ferrous_tools",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_ferrous_tools",
+            "vac_harbourline_ds",
+            "vac_ledgerloop_ledger_platform",
+            "vac_tallyhire_fullstack",
+            "vac_brightwave_backend",
+            "vac_ledgerloop_frontend",
+            "vac_pennant_grad",
+            "vac_ferrous_ml",
+            "vac_bracken_data",
+            "vac_quaywise_ios"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.918,
+          "ndcg@5": 0.918,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ferrous_tools",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Python Django developer building internal admin tools.",
+              "source": "original",
+              "replaced": null
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_ferrous_tools",
+            "vac_brightwave_backend",
+            "vac_ledgerloop_ledger_platform",
+            "vac_harbourline_ds",
+            "vac_tallyhire_fullstack",
+            "vac_pennant_grad",
+            "vac_harbourline_sre",
+            "vac_kiln_embedded",
+            "vac_ferrous_platform",
+            "vac_pennant_fraud"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ferrous_tools",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Python Django developer building internal admin tools.",
+              "source": "original",
+              "replaced": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-ios-swiftui",
+      "categories": [
+        "exact technology"
+      ],
+      "has_relevant": true,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_quaywise_ios"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_quaywise_ios",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_quaywise_ios"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_quaywise_ios",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_quaywise_ios",
+            "vac_tallyhire_fullstack",
+            "vac_kiln_embedded",
+            "vac_bracken_data",
+            "vac_brightwave_backend",
+            "vac_ledgerloop_frontend",
+            "vac_quaywise_backend_go",
+            "vac_ledgerloop_ledger_platform",
+            "vac_mossbank_settlement",
+            "vac_harbourline_ds"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_quaywise_ios",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_quaywise_ios",
+            "vac_tallyhire_fullstack",
+            "vac_kiln_embedded",
+            "vac_bracken_data",
+            "vac_brightwave_backend",
+            "vac_ledgerloop_frontend",
+            "vac_quaywise_backend_go",
+            "vac_ledgerloop_ledger_platform",
+            "vac_mossbank_settlement",
+            "vac_harbourline_ds"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_quaywise_ios",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_quaywise_ios",
+            "vac_quaywise_backend_go",
+            "vac_ledgerline_ae",
+            "vac_tallyhire_fullstack",
+            "vac_kiln_embedded",
+            "vac_brightwave_backend",
+            "vac_bracken_data",
+            "vac_ledgerloop_frontend",
+            "vac_ledgerloop_ledger_platform",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_quaywise_ios",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "iOS developer with Swift and SwiftUI.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "native apps on phones developer with Swift and SwiftUI.",
+              "source": "mobile",
+              "replaced": "iOS"
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_quaywise_ios",
+            "vac_tallyhire_fullstack",
+            "vac_ledgerloop_ledger_platform",
+            "vac_brightwave_backend",
+            "vac_harbourline_sre",
+            "vac_quaywise_backend_go",
+            "vac_tallyhive_payments_london",
+            "vac_ferrous_tools",
+            "vac_mossbank_settlement",
+            "vac_ledgerline_ae"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_quaywise_ios",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "iOS developer with Swift and SwiftUI.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "native apps on phones developer with Swift and SwiftUI.",
+              "source": "mobile",
+              "replaced": "iOS"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-ios-swiftui-remote",
+      "categories": [
+        "exact technology",
+        "location",
+        "no eligible match"
+      ],
+      "has_relevant": false,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": null,
+          "workplace_types": [
+            "remote"
+          ],
+          "cities": [],
+          "uk_only": true
+        },
+        "want": {
+          "funding_within_days": null,
+          "workplace_types": [
+            "remote"
+          ],
+          "cities": [],
+          "uk_only": true
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [],
+          "recall@10": null,
+          "ndcg@10": null,
+          "ndcg@5": null,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [],
+          "recall@10": null,
+          "ndcg@10": null,
+          "ndcg@5": null,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_mossbank_settlement",
+            "vac_northstack_txn",
+            "vac_tallyhive_backend_remote"
+          ],
+          "recall@10": null,
+          "ndcg@10": null,
+          "ndcg@5": null,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_mossbank_settlement",
+            "vac_northstack_txn",
+            "vac_tallyhive_backend_remote"
+          ],
+          "recall@10": null,
+          "ndcg@10": null,
+          "ndcg@5": null,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_mossbank_settlement",
+            "vac_tallyhive_backend_remote",
+            "vac_northstack_txn"
+          ],
+          "recall@10": null,
+          "ndcg@10": null,
+          "ndcg@5": null,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "iOS developer with SwiftUI.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "native apps on phones developer with SwiftUI.",
+              "source": "mobile",
+              "replaced": "iOS"
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_tallyhive_backend_remote",
+            "vac_mossbank_settlement",
+            "vac_northstack_txn"
+          ],
+          "recall@10": null,
+          "ndcg@10": null,
+          "ndcg@5": null,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "iOS developer with SwiftUI.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "native apps on phones developer with SwiftUI.",
+              "source": "mobile",
+              "replaced": "iOS"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-event-sourcing-go",
+      "categories": [
+        "exact technology",
+        "multiple requirements"
+      ],
+      "has_relevant": true,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_quaywise_backend_go",
+            "vac_mossbank_settlement",
+            "vac_ledgerloop_ledger_platform",
+            "vac_pennant_fraud",
+            "vac_brightwave_backend",
+            "vac_tallyhive_backend_remote",
+            "vac_bracken_data",
+            "vac_ferrous_ml",
+            "vac_ferrous_platform",
+            "vac_ferrous_tools"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_quaywise_backend_go",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_quaywise_backend_go",
+            "vac_ledgerloop_ledger_platform",
+            "vac_mossbank_settlement",
+            "vac_tallyhive_backend_remote",
+            "vac_pennant_fraud",
+            "vac_brightwave_backend",
+            "vac_northstack_txn",
+            "vac_tallyhire_fullstack",
+            "vac_bracken_data",
+            "vac_quaywise_ios"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_quaywise_backend_go",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_quaywise_backend_go",
+            "vac_tallyhive_backend_remote",
+            "vac_mossbank_settlement",
+            "vac_northstack_txn",
+            "vac_bracken_data",
+            "vac_kiln_embedded",
+            "vac_harbourline_sre",
+            "vac_brightwave_backend",
+            "vac_ferrous_platform",
+            "vac_tallyhire_fullstack"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.922,
+          "ndcg@5": 0.922,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_quaywise_backend_go",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_quaywise_backend_go",
+            "vac_tallyhive_backend_remote",
+            "vac_mossbank_settlement",
+            "vac_northstack_txn",
+            "vac_ledgerloop_ledger_platform",
+            "vac_brightwave_backend",
+            "vac_bracken_data",
+            "vac_pennant_fraud",
+            "vac_tallyhire_fullstack",
+            "vac_kiln_embedded"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.97,
+          "ndcg@5": 0.97,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_quaywise_backend_go",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_quaywise_backend_go",
+            "vac_tallyhive_backend_remote",
+            "vac_mossbank_settlement",
+            "vac_northstack_txn",
+            "vac_ledgerloop_ledger_platform",
+            "vac_brightwave_backend",
+            "vac_bracken_data",
+            "vac_pennant_fraud",
+            "vac_tallyhire_fullstack",
+            "vac_kiln_embedded"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.97,
+          "ndcg@5": 0.97,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_quaywise_backend_go",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Go engineer building event-sourced systems.",
+              "source": "original",
+              "replaced": null
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_quaywise_backend_go",
+            "vac_mossbank_settlement",
+            "vac_ledgerloop_ledger_platform",
+            "vac_tallyhive_backend_remote",
+            "vac_northstack_txn",
+            "vac_brightwave_backend",
+            "vac_pennant_fraud",
+            "vac_tallyhire_fullstack",
+            "vac_bracken_data",
+            "vac_ferrous_platform"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_quaywise_backend_go",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Go engineer building event-sourced systems.",
+              "source": "original",
+              "replaced": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-realtime-fraud",
+      "categories": [
+        "exact technology",
+        "multiple requirements"
+      ],
+      "has_relevant": true,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_pennant_fraud",
+            "vac_northstack_txn",
+            "vac_ledgerloop_ledger_platform",
+            "vac_mossbank_settlement",
+            "vac_bracken_data",
+            "vac_pennant_grad",
+            "vac_quaywise_backend_go",
+            "vac_tallyhive_backend_remote",
+            "vac_tallyhive_payments_london",
+            "vac_brightwave_backend"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_pennant_fraud",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_pennant_fraud",
+            "vac_northstack_txn",
+            "vac_pennant_grad",
+            "vac_ledgerloop_ledger_platform",
+            "vac_quaywise_backend_go",
+            "vac_tallyhive_payments_london",
+            "vac_bracken_data",
+            "vac_mossbank_settlement",
+            "vac_tallyhive_backend_remote",
+            "vac_brightwave_backend"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_pennant_fraud",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_pennant_fraud",
+            "vac_ledgerloop_ledger_platform",
+            "vac_bracken_data",
+            "vac_northstack_txn",
+            "vac_quaywise_backend_go",
+            "vac_mossbank_settlement",
+            "vac_tallyhive_backend_remote",
+            "vac_brightwave_backend",
+            "vac_tallyhive_payments_london",
+            "vac_ferrous_ml"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.974,
+          "ndcg@5": 0.974,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_pennant_fraud",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_pennant_fraud",
+            "vac_northstack_txn",
+            "vac_ledgerloop_ledger_platform",
+            "vac_bracken_data",
+            "vac_quaywise_backend_go",
+            "vac_mossbank_settlement",
+            "vac_tallyhive_payments_london",
+            "vac_tallyhive_backend_remote",
+            "vac_brightwave_backend",
+            "vac_pennant_grad"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_pennant_fraud",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_pennant_fraud",
+            "vac_northstack_txn",
+            "vac_ledgerloop_ledger_platform",
+            "vac_bracken_data",
+            "vac_quaywise_backend_go",
+            "vac_mossbank_settlement",
+            "vac_tallyhive_payments_london",
+            "vac_tallyhive_backend_remote",
+            "vac_brightwave_backend",
+            "vac_pennant_grad"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_pennant_fraud",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Real-time fraud detection on card transactions with Kafka Streams or Flink.",
+              "source": "original",
+              "replaced": null
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_pennant_fraud",
+            "vac_ledgerloop_ledger_platform",
+            "vac_bracken_data",
+            "vac_northstack_txn",
+            "vac_tallyhive_payments_london",
+            "vac_pennant_grad",
+            "vac_quaywise_backend_go",
+            "vac_tallyhive_backend_remote",
+            "vac_mossbank_settlement",
+            "vac_brightwave_backend"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.974,
+          "ndcg@5": 0.974,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_pennant_fraud",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Real-time fraud detection on card transactions with Kafka Streams or Flink.",
+              "source": "original",
+              "replaced": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-senior-payments-london",
+      "categories": [
+        "ambiguous seniority",
+        "location",
+        "missing location"
+      ],
+      "has_relevant": true,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [
+            "London"
+          ],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [
+            "London"
+          ],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_tallyhive_payments_london",
+            "vac_pennant_fraud",
+            "vac_mossbank_settlement",
+            "vac_pennant_grad"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 1.0,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_tallyhive_payments_london",
+            "vac_pennant_grad",
+            "vac_pennant_fraud",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.942,
+          "ndcg@5": 0.942,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_mossbank_settlement",
+            "vac_pennant_fraud",
+            "vac_tallyhive_payments_london",
+            "vac_pennant_grad"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.808,
+          "ndcg@5": 0.808,
+          "precision@3": 1.0,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_tallyhive_payments_london",
+            "vac_mossbank_settlement",
+            "vac_pennant_fraud",
+            "vac_pennant_grad"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 1.0,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_mossbank_settlement",
+            "vac_tallyhive_payments_london",
+            "vac_pennant_fraud",
+            "vac_pennant_grad"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.858,
+          "ndcg@5": 0.858,
+          "precision@3": 1.0,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Senior payments engineer.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "Senior card transactions, payouts and money movement engineer.",
+              "source": "payments",
+              "replaced": "payments"
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_tallyhive_payments_london",
+            "vac_pennant_fraud",
+            "vac_pennant_grad",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.98,
+          "ndcg@5": 0.98,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Senior payments engineer.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "Senior card transactions, payouts and money movement engineer.",
+              "source": "payments",
+              "replaced": "payments"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-graduate-engineer",
+      "categories": [
+        "ambiguous seniority"
+      ],
+      "has_relevant": true,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_pennant_grad",
+            "vac_ledgerloop_ledger_platform",
+            "vac_tallyhive_payments_london",
+            "vac_tallyhire_fullstack",
+            "vac_bracken_data",
+            "vac_ferrous_tools",
+            "vac_harbourline_sre",
+            "vac_ledgerloop_frontend",
+            "vac_mossbank_settlement",
+            "vac_quaywise_ios"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_pennant_grad",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_pennant_grad",
+            "vac_harbourline_ds",
+            "vac_tallyhire_fullstack",
+            "vac_tallyhive_payments_london",
+            "vac_harbourline_sre",
+            "vac_bracken_data",
+            "vac_quaywise_ios",
+            "vac_ledgerloop_ledger_platform",
+            "vac_ledgerloop_frontend",
+            "vac_ferrous_tools"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_pennant_grad",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_pennant_grad",
+            "vac_mossbank_settlement",
+            "vac_orbitry_security",
+            "vac_kiln_embedded",
+            "vac_northstack_txn",
+            "vac_harbourline_ds",
+            "vac_quaywise_backend_go",
+            "vac_tallyhire_fullstack",
+            "vac_tallyhive_backend_remote",
+            "vac_ferrous_tools"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_pennant_grad",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_pennant_grad",
+            "vac_harbourline_ds",
+            "vac_tallyhire_fullstack",
+            "vac_mossbank_settlement",
+            "vac_orbitry_security",
+            "vac_harbourline_sre",
+            "vac_kiln_embedded",
+            "vac_tallyhive_payments_london",
+            "vac_ferrous_tools",
+            "vac_bracken_data"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_pennant_grad",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_pennant_grad",
+            "vac_harbourline_ds",
+            "vac_tallyhire_fullstack",
+            "vac_mossbank_settlement",
+            "vac_orbitry_security",
+            "vac_harbourline_sre",
+            "vac_kiln_embedded",
+            "vac_tallyhive_payments_london",
+            "vac_ferrous_tools",
+            "vac_bracken_data"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_pennant_grad",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Graduate or junior software engineer role, no experience needed.",
+              "source": "original",
+              "replaced": null
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_pennant_grad",
+            "vac_tallyhive_payments_london",
+            "vac_tallyhire_fullstack",
+            "vac_ledgerloop_frontend",
+            "vac_ferrous_tools",
+            "vac_harbourline_sre",
+            "vac_kiln_embedded",
+            "vac_bracken_data",
+            "vac_mossbank_settlement",
+            "vac_quaywise_backend_go"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_pennant_grad",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Graduate or junior software engineer role, no experience needed.",
+              "source": "original",
+              "replaced": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-staff-settlement",
+      "categories": [
+        "ambiguous seniority",
+        "missing location",
+        "hidden title match"
+      ],
+      "has_relevant": true,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_mossbank_settlement",
+            "vac_ledgerloop_ledger_platform",
+            "vac_tallyhive_payments_london",
+            "vac_orbitry_security",
+            "vac_pennant_fraud",
+            "vac_quaywise_backend_go",
+            "vac_ledgerloop_frontend",
+            "vac_northstack_txn",
+            "vac_pennant_grad",
+            "vac_bracken_data"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.987,
+          "ndcg@5": 0.95,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_mossbank_settlement",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_mossbank_settlement",
+            "vac_ledgerloop_ledger_platform",
+            "vac_orbitry_security",
+            "vac_quaywise_backend_go",
+            "vac_tallyhive_payments_london",
+            "vac_pennant_fraud",
+            "vac_pennant_grad",
+            "vac_northstack_txn",
+            "vac_ledgerloop_frontend",
+            "vac_kiln_embedded"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.973,
+          "ndcg@5": 0.936,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_mossbank_settlement",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_mossbank_settlement",
+            "vac_northstack_txn",
+            "vac_pennant_grad",
+            "vac_tallyhive_backend_remote",
+            "vac_ledgerloop_frontend",
+            "vac_bracken_data",
+            "vac_pennant_fraud",
+            "vac_tallyhive_payments_london",
+            "vac_kiln_embedded",
+            "vac_quaywise_backend_go"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.928,
+          "ndcg@5": 0.891,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_mossbank_settlement",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_mossbank_settlement",
+            "vac_northstack_txn",
+            "vac_pennant_grad",
+            "vac_ledgerloop_ledger_platform",
+            "vac_tallyhive_payments_london",
+            "vac_pennant_fraud",
+            "vac_quaywise_backend_go",
+            "vac_ledgerloop_frontend",
+            "vac_orbitry_security",
+            "vac_tallyhive_backend_remote"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.987,
+          "ndcg@5": 0.987,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_mossbank_settlement",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_mossbank_settlement",
+            "vac_northstack_txn",
+            "vac_tallyhive_backend_remote",
+            "vac_ledgerloop_ledger_platform",
+            "vac_pennant_grad",
+            "vac_ledgerloop_frontend",
+            "vac_pennant_fraud",
+            "vac_quaywise_backend_go",
+            "vac_tallyhive_payments_london",
+            "vac_orbitry_security"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.977,
+          "ndcg@5": 0.942,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_mossbank_settlement",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Staff or principal engineer to lead the design of payment settlement systems.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "Staff or principal engineer to lead the design of card transactions, payouts and money movement settlement systems.",
+              "source": "payments",
+              "replaced": "payment"
+            },
+            {
+              "id": "q2",
+              "text": "Staff or principal engineer to lead the design of payment clearing, reconciliation and payouts systems.",
+              "source": "settlement",
+              "replaced": "settlement"
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_mossbank_settlement",
+            "vac_northstack_txn",
+            "vac_tallyhive_payments_london",
+            "vac_pennant_grad",
+            "vac_ledgerloop_ledger_platform",
+            "vac_tallyhive_backend_remote",
+            "vac_pennant_fraud",
+            "vac_ledgerloop_frontend",
+            "vac_orbitry_security",
+            "vac_quaywise_backend_go"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.995,
+          "ndcg@5": 0.995,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_mossbank_settlement",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Staff or principal engineer to lead the design of payment settlement systems.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "Staff or principal engineer to lead the design of card transactions, payouts and money movement settlement systems.",
+              "source": "payments",
+              "replaced": "payment"
+            },
+            {
+              "id": "q2",
+              "text": "Staff or principal engineer to lead the design of payment clearing, reconciliation and payouts systems.",
+              "source": "settlement",
+              "replaced": "settlement"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-sre-slos",
+      "categories": [
+        "stale role"
+      ],
+      "has_relevant": true,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_harbourline_sre",
+            "vac_tallyhive_payments_london",
+            "vac_ledgerloop_ledger_platform",
+            "vac_mossbank_settlement",
+            "vac_northstack_txn",
+            "vac_pennant_fraud",
+            "vac_brightwave_backend",
+            "vac_ferrous_platform",
+            "vac_bracken_data",
+            "vac_ferrous_ml"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.931,
+          "ndcg@5": 0.839,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_harbourline_sre",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_harbourline_sre",
+            "vac_tallyhive_payments_london",
+            "vac_northstack_txn",
+            "vac_ledgerloop_ledger_platform",
+            "vac_mossbank_settlement",
+            "vac_ferrous_platform",
+            "vac_pennant_fraud",
+            "vac_brightwave_backend",
+            "vac_kiln_embedded",
+            "vac_pennant_grad"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.932,
+          "ndcg@5": 0.827,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_harbourline_sre",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_harbourline_sre",
+            "vac_mossbank_settlement",
+            "vac_ledgerloop_ledger_platform",
+            "vac_orbitry_security",
+            "vac_tallyhive_backend_remote",
+            "vac_tallyhive_payments_london",
+            "vac_kiln_embedded",
+            "vac_brightwave_backend",
+            "vac_quaywise_backend_go",
+            "vac_bracken_data"
+          ],
+          "recall@10": 0.5,
+          "ndcg@10": 0.831,
+          "ndcg@5": 0.796,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_harbourline_sre",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_harbourline_sre",
+            "vac_mossbank_settlement",
+            "vac_ledgerloop_ledger_platform",
+            "vac_tallyhive_payments_london",
+            "vac_northstack_txn",
+            "vac_orbitry_security",
+            "vac_brightwave_backend",
+            "vac_kiln_embedded",
+            "vac_pennant_fraud",
+            "vac_quaywise_backend_go"
+          ],
+          "recall@10": 0.5,
+          "ndcg@10": 0.839,
+          "ndcg@5": 0.839,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_harbourline_sre",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_harbourline_sre",
+            "vac_ledgerloop_ledger_platform",
+            "vac_mossbank_settlement",
+            "vac_tallyhive_payments_london",
+            "vac_kiln_embedded",
+            "vac_orbitry_security",
+            "vac_northstack_txn",
+            "vac_quaywise_backend_go",
+            "vac_pennant_fraud",
+            "vac_tallyhive_backend_remote"
+          ],
+          "recall@10": 0.5,
+          "ndcg@10": 0.839,
+          "ndcg@5": 0.839,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_harbourline_sre",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Site reliability engineer: SLOs, alerting and incident response.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "on-call, incident response, observability and uptime engineer: SLOs, alerting and incident response.",
+              "source": "reliability",
+              "replaced": "Site reliability"
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_harbourline_sre",
+            "vac_tallyhive_payments_london",
+            "vac_ledgerloop_ledger_platform",
+            "vac_mossbank_settlement",
+            "vac_pennant_fraud",
+            "vac_northstack_txn",
+            "vac_brightwave_backend",
+            "vac_orbitry_security",
+            "vac_kiln_embedded",
+            "vac_ferrous_platform"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.923,
+          "ndcg@5": 0.839,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_harbourline_sre",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Site reliability engineer: SLOs, alerting and incident response.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "on-call, incident response, observability and uptime engineer: SLOs, alerting and incident response.",
+              "source": "reliability",
+              "replaced": "Site reliability"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-sre-manchester-hybrid",
+      "categories": [
+        "location",
+        "stale role",
+        "abbreviation"
+      ],
+      "has_relevant": true,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": null,
+          "workplace_types": [
+            "hybrid"
+          ],
+          "cities": [
+            "Manchester"
+          ],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": null,
+          "workplace_types": [
+            "hybrid"
+          ],
+          "cities": [
+            "Manchester"
+          ],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_brightwave_backend",
+            "vac_harbourline_ds",
+            "vac_harbourline_sre",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.515,
+          "ndcg@5": 0.515,
+          "precision@3": 0.333,
+          "first_relevant_rank": 3,
+          "reciprocal_rank": 0.333,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_harbourline_ds",
+            "vac_harbourline_sre",
+            "vac_brightwave_backend",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.635,
+          "ndcg@5": 0.635,
+          "precision@3": 0.333,
+          "first_relevant_rank": 2,
+          "reciprocal_rank": 0.5,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_mossbank_settlement",
+            "vac_harbourline_sre",
+            "vac_brightwave_backend",
+            "vac_harbourline_ds"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.71,
+          "ndcg@5": 0.71,
+          "precision@3": 0.333,
+          "first_relevant_rank": 2,
+          "reciprocal_rank": 0.5,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_harbourline_sre",
+            "vac_mossbank_settlement",
+            "vac_harbourline_ds",
+            "vac_brightwave_backend"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_harbourline_sre",
+            "vac_mossbank_settlement",
+            "vac_harbourline_ds",
+            "vac_brightwave_backend"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "SRE role.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "on-call, incident response, observability and uptime role.",
+              "source": "reliability",
+              "replaced": "SRE"
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_mossbank_settlement",
+            "vac_harbourline_sre",
+            "vac_brightwave_backend",
+            "vac_harbourline_ds"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.71,
+          "ndcg@5": 0.71,
+          "precision@3": 0.333,
+          "first_relevant_rank": 2,
+          "reciprocal_rank": 0.5,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "SRE role.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "on-call, incident response, observability and uptime role.",
+              "source": "reliability",
+              "replaced": "SRE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-security-soc2",
+      "categories": [
+        "missing dates"
+      ],
+      "has_relevant": true,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_orbitry_security",
+            "vac_ferrous_platform",
+            "vac_harbourline_sre",
+            "vac_mossbank_settlement",
+            "vac_bracken_data",
+            "vac_ferrous_ml",
+            "vac_ferrous_tools",
+            "vac_ledgerloop_ledger_platform",
+            "vac_northstack_txn",
+            "vac_pennant_fraud"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_orbitry_security",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_orbitry_security",
+            "vac_harbourline_sre",
+            "vac_ferrous_platform",
+            "vac_ferrous_ml",
+            "vac_mossbank_settlement",
+            "vac_quaywise_backend_go",
+            "vac_ferrous_tools",
+            "vac_northstack_txn",
+            "vac_pennant_fraud",
+            "vac_bracken_data"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_orbitry_security",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_orbitry_security",
+            "vac_kiln_embedded",
+            "vac_mossbank_settlement",
+            "vac_harbourline_sre",
+            "vac_pennant_grad",
+            "vac_pennant_fraud",
+            "vac_quaywise_backend_go",
+            "vac_bracken_data",
+            "vac_ferrous_tools",
+            "vac_northstack_txn"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_orbitry_security",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_orbitry_security",
+            "vac_harbourline_sre",
+            "vac_mossbank_settlement",
+            "vac_quaywise_backend_go",
+            "vac_kiln_embedded",
+            "vac_pennant_fraud",
+            "vac_ferrous_tools",
+            "vac_ferrous_platform",
+            "vac_pennant_grad",
+            "vac_northstack_txn"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_orbitry_security",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_orbitry_security",
+            "vac_harbourline_sre",
+            "vac_kiln_embedded",
+            "vac_quaywise_backend_go",
+            "vac_pennant_fraud",
+            "vac_ferrous_tools",
+            "vac_mossbank_settlement",
+            "vac_ferrous_platform",
+            "vac_bracken_data",
+            "vac_ferrous_ml"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_orbitry_security",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Security engineer to run threat modelling and SOC 2.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "threat modelling, vulnerabilities and access control engineer to run threat modelling and SOC 2.",
+              "source": "security",
+              "replaced": "Security"
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_orbitry_security",
+            "vac_harbourline_sre",
+            "vac_pennant_fraud",
+            "vac_mossbank_settlement",
+            "vac_ferrous_platform",
+            "vac_quaywise_backend_go",
+            "vac_kiln_embedded",
+            "vac_bracken_data",
+            "vac_ledgerloop_ledger_platform",
+            "vac_tallyhire_fullstack"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_orbitry_security",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Security engineer to run threat modelling and SOC 2.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "threat modelling, vulnerabilities and access control engineer to run threat modelling and SOC 2.",
+              "source": "security",
+              "replaced": "Security"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-frontend-leeds",
+      "categories": [
+        "exact technology",
+        "location"
+      ],
+      "has_relevant": true,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [
+            "Leeds"
+          ],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [
+            "Leeds"
+          ],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_ledgerloop_frontend",
+            "vac_tallyhire_fullstack",
+            "vac_kiln_embedded",
+            "vac_ledgerloop_ledger_platform",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ledgerloop_frontend",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_ledgerloop_frontend",
+            "vac_tallyhire_fullstack",
+            "vac_kiln_embedded",
+            "vac_mossbank_settlement",
+            "vac_ledgerloop_ledger_platform"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ledgerloop_frontend",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_ledgerloop_frontend",
+            "vac_tallyhire_fullstack",
+            "vac_kiln_embedded",
+            "vac_mossbank_settlement",
+            "vac_ledgerloop_ledger_platform"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ledgerloop_frontend",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_ledgerloop_frontend",
+            "vac_tallyhire_fullstack",
+            "vac_kiln_embedded",
+            "vac_mossbank_settlement",
+            "vac_ledgerloop_ledger_platform"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ledgerloop_frontend",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_ledgerloop_frontend",
+            "vac_tallyhire_fullstack",
+            "vac_kiln_embedded",
+            "vac_mossbank_settlement",
+            "vac_ledgerloop_ledger_platform"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ledgerloop_frontend",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Frontend engineer with React and TypeScript.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "user interface and web application engineer with React and TypeScript.",
+              "source": "frontend",
+              "replaced": "Frontend"
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_ledgerloop_frontend",
+            "vac_tallyhire_fullstack",
+            "vac_ledgerloop_ledger_platform",
+            "vac_kiln_embedded",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ledgerloop_frontend",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Frontend engineer with React and TypeScript.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "user interface and web application engineer with React and TypeScript.",
+              "source": "frontend",
+              "replaced": "Frontend"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-frontend-leeds-90-days",
+      "categories": [
+        "funding window",
+        "similar company name",
+        "location"
+      ],
+      "has_relevant": true,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": 90,
+          "workplace_types": [],
+          "cities": [
+            "Leeds"
+          ],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": 90,
+          "workplace_types": [],
+          "cities": [
+            "Leeds"
+          ],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_ledgerloop_frontend",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_ledgerloop_frontend",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_ledgerloop_frontend",
+            "vac_mossbank_settlement",
+            "vac_kiln_embedded",
+            "vac_ledgerloop_ledger_platform"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_ledgerloop_frontend",
+            "vac_mossbank_settlement",
+            "vac_kiln_embedded",
+            "vac_ledgerloop_ledger_platform"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_ledgerloop_frontend",
+            "vac_mossbank_settlement",
+            "vac_kiln_embedded",
+            "vac_ledgerloop_ledger_platform"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Frontend React and TypeScript roles.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "user interface and web application React and TypeScript roles.",
+              "source": "frontend",
+              "replaced": "Frontend"
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_ledgerloop_frontend",
+            "vac_ledgerloop_ledger_platform",
+            "vac_mossbank_settlement",
+            "vac_kiln_embedded"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Frontend React and TypeScript roles.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "user interface and web application React and TypeScript roles.",
+              "source": "frontend",
+              "replaced": "Frontend"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-fullstack-6-months",
+      "categories": [
+        "funding window",
+        "exact technology"
+      ],
+      "has_relevant": true,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": 180,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": 180,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_tallyhire_fullstack",
+            "vac_ferrous_tools",
+            "vac_ledgerloop_frontend",
+            "vac_mossbank_settlement",
+            "vac_bracken_data",
+            "vac_brightwave_backend",
+            "vac_ferrous_ml",
+            "vac_ferrous_platform",
+            "vac_harbourline_sre",
+            "vac_kiln_embedded"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.983,
+          "ndcg@5": 0.983,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_tallyhire_fullstack",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_tallyhire_fullstack",
+            "vac_ledgerloop_frontend",
+            "vac_mossbank_settlement",
+            "vac_ferrous_tools",
+            "vac_kiln_embedded",
+            "vac_pennant_grad",
+            "vac_quaywise_backend_go",
+            "vac_tallyhive_payments_london",
+            "vac_harbourline_sre",
+            "vac_orbitry_security"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_tallyhire_fullstack",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_tallyhire_fullstack",
+            "vac_ledgerloop_frontend",
+            "vac_kiln_embedded",
+            "vac_mossbank_settlement",
+            "vac_tallyhive_backend_remote",
+            "vac_ledgerloop_ledger_platform",
+            "vac_brightwave_backend",
+            "vac_quaywise_backend_go",
+            "vac_harbourline_sre",
+            "vac_pennant_grad"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_tallyhire_fullstack",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_tallyhire_fullstack",
+            "vac_ledgerloop_frontend",
+            "vac_kiln_embedded",
+            "vac_mossbank_settlement",
+            "vac_quaywise_backend_go",
+            "vac_ferrous_tools",
+            "vac_pennant_grad",
+            "vac_tallyhive_backend_remote",
+            "vac_harbourline_sre",
+            "vac_brightwave_backend"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_tallyhire_fullstack",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_tallyhire_fullstack",
+            "vac_ledgerloop_frontend",
+            "vac_kiln_embedded",
+            "vac_mossbank_settlement",
+            "vac_quaywise_backend_go",
+            "vac_ferrous_tools",
+            "vac_pennant_grad",
+            "vac_tallyhive_backend_remote",
+            "vac_harbourline_sre",
+            "vac_brightwave_backend"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_tallyhire_fullstack",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Full-stack TypeScript and Node.js engineer at a company.",
+              "source": "original",
+              "replaced": null
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_tallyhire_fullstack",
+            "vac_ledgerloop_frontend",
+            "vac_mossbank_settlement",
+            "vac_kiln_embedded",
+            "vac_harbourline_sre",
+            "vac_tallyhive_payments_london",
+            "vac_ferrous_tools",
+            "vac_pennant_grad",
+            "vac_tallyhive_backend_remote",
+            "vac_ledgerloop_ledger_platform"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_tallyhire_fullstack",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Full-stack TypeScript and Node.js engineer at a company.",
+              "source": "original",
+              "replaced": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-card-processing-year",
+      "categories": [
+        "funding window",
+        "location",
+        "missing location"
+      ],
+      "has_relevant": true,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": 365,
+          "workplace_types": [
+            "remote"
+          ],
+          "cities": [],
+          "uk_only": true
+        },
+        "want": {
+          "funding_within_days": 365,
+          "workplace_types": [
+            "remote"
+          ],
+          "cities": [],
+          "uk_only": true
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_northstack_txn",
+            "vac_tallyhive_backend_remote",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_northstack_txn",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_northstack_txn",
+            "vac_tallyhive_backend_remote",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_northstack_txn",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_northstack_txn",
+            "vac_tallyhive_backend_remote",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_northstack_txn",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_northstack_txn",
+            "vac_tallyhive_backend_remote",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_northstack_txn",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_northstack_txn",
+            "vac_tallyhive_backend_remote",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_northstack_txn",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Senior backend engineer for card transaction processing",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "Senior backend engineer for card payment flows, ledgers, reconciliation and settlement",
+              "source": "transaction-processing",
+              "replaced": "transaction processing"
+            },
+            {
+              "id": "q2",
+              "text": "Senior server-side services and APIs engineer for card transaction processing",
+              "source": "backend",
+              "replaced": "backend"
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_northstack_txn",
+            "vac_tallyhive_backend_remote",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_northstack_txn",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Senior backend engineer for card transaction processing",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "Senior backend engineer for card payment flows, ledgers, reconciliation and settlement",
+              "source": "transaction-processing",
+              "replaced": "transaction processing"
+            },
+            {
+              "id": "q2",
+              "text": "Senior server-side services and APIs engineer for card transaction processing",
+              "source": "backend",
+              "replaced": "backend"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-card-processing-90-days",
+      "categories": [
+        "funding window",
+        "no eligible match",
+        "location"
+      ],
+      "has_relevant": false,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": 90,
+          "workplace_types": [
+            "remote"
+          ],
+          "cities": [],
+          "uk_only": true
+        },
+        "want": {
+          "funding_within_days": 90,
+          "workplace_types": [
+            "remote"
+          ],
+          "cities": [],
+          "uk_only": true
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_tallyhive_backend_remote",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": null,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_tallyhive_backend_remote",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": null,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_tallyhive_backend_remote",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": null,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_tallyhive_backend_remote",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": null,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_tallyhive_backend_remote",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": null,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Senior backend engineer for card transaction processing",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "Senior backend engineer for card payment flows, ledgers, reconciliation and settlement",
+              "source": "transaction-processing",
+              "replaced": "transaction processing"
+            },
+            {
+              "id": "q2",
+              "text": "Senior server-side services and APIs engineer for card transaction processing",
+              "source": "backend",
+              "replaced": "backend"
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_tallyhive_backend_remote",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": null,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Senior backend engineer for card transaction processing",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "Senior backend engineer for card payment flows, ledgers, reconciliation and settlement",
+              "source": "transaction-processing",
+              "replaced": "transaction processing"
+            },
+            {
+              "id": "q2",
+              "text": "Senior server-side services and APIs engineer for card transaction processing",
+              "source": "backend",
+              "replaced": "backend"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-telemetry-pipeline",
+      "categories": [
+        "closed role",
+        "no eligible match"
+      ],
+      "has_relevant": false,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_brightwave_backend",
+            "vac_northstack_txn",
+            "vac_quaywise_backend_go",
+            "vac_tallyhive_backend_remote",
+            "vac_ledgerloop_ledger_platform",
+            "vac_pennant_fraud",
+            "vac_ferrous_ml",
+            "vac_ferrous_platform",
+            "vac_mossbank_settlement",
+            "vac_bracken_data"
+          ],
+          "recall@10": null,
+          "ndcg@10": 0.289,
+          "ndcg@5": 0.0,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_tallyhive_backend_remote",
+            "vac_quaywise_backend_go",
+            "vac_northstack_txn",
+            "vac_brightwave_backend",
+            "vac_ledgerloop_ledger_platform",
+            "vac_ledgerline_ae",
+            "vac_pennant_fraud",
+            "vac_ferrous_platform",
+            "vac_mossbank_settlement",
+            "vac_ferrous_ml"
+          ],
+          "recall@10": null,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_tallyhive_backend_remote",
+            "vac_northstack_txn",
+            "vac_brightwave_backend",
+            "vac_quaywise_backend_go",
+            "vac_bracken_data",
+            "vac_mossbank_settlement",
+            "vac_kiln_embedded",
+            "vac_ledgerloop_ledger_platform",
+            "vac_harbourline_sre",
+            "vac_ledgerloop_frontend"
+          ],
+          "recall@10": null,
+          "ndcg@10": 0.387,
+          "ndcg@5": 0.387,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_tallyhive_backend_remote",
+            "vac_northstack_txn",
+            "vac_quaywise_backend_go",
+            "vac_brightwave_backend",
+            "vac_ledgerloop_ledger_platform",
+            "vac_mossbank_settlement",
+            "vac_kiln_embedded",
+            "vac_ferrous_platform",
+            "vac_bracken_data",
+            "vac_pennant_fraud"
+          ],
+          "recall@10": null,
+          "ndcg@10": 0.301,
+          "ndcg@5": 0.0,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_tallyhive_backend_remote",
+            "vac_northstack_txn",
+            "vac_quaywise_backend_go",
+            "vac_brightwave_backend",
+            "vac_ledgerloop_ledger_platform",
+            "vac_mossbank_settlement",
+            "vac_ferrous_platform",
+            "vac_kiln_embedded",
+            "vac_bracken_data",
+            "vac_harbourline_sre"
+          ],
+          "recall@10": null,
+          "ndcg@10": 0.301,
+          "ndcg@5": 0.0,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Backend engineer for an event pipeline ingesting IoT telemetry.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "server-side services and APIs engineer for an event pipeline ingesting IoT telemetry.",
+              "source": "backend",
+              "replaced": "Backend"
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_tallyhive_backend_remote",
+            "vac_northstack_txn",
+            "vac_quaywise_backend_go",
+            "vac_brightwave_backend",
+            "vac_ledgerloop_ledger_platform",
+            "vac_pennant_fraud",
+            "vac_mossbank_settlement",
+            "vac_ledgerloop_frontend",
+            "vac_ferrous_platform",
+            "vac_ferrous_ml"
+          ],
+          "recall@10": null,
+          "ndcg@10": 0.0,
+          "ndcg@5": 0.0,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Backend engineer for an event pipeline ingesting IoT telemetry.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "server-side services and APIs engineer for an event pipeline ingesting IoT telemetry.",
+              "source": "backend",
+              "replaced": "Backend"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-outbox-idempotent",
+      "categories": [
+        "exact technology",
+        "multiple requirements",
+        "missing dates"
+      ],
+      "has_relevant": true,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_tallyhive_backend_remote",
+            "vac_northstack_txn",
+            "vac_brightwave_backend",
+            "vac_ledgerloop_ledger_platform",
+            "vac_quaywise_backend_go",
+            "vac_pennant_fraud",
+            "vac_mossbank_settlement",
+            "vac_tallyhive_payments_london",
+            "vac_ferrous_ml",
+            "vac_ferrous_platform"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.91,
+          "ndcg@5": 0.844,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_tallyhive_backend_remote",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_tallyhive_backend_remote",
+            "vac_ledgerloop_ledger_platform",
+            "vac_northstack_txn",
+            "vac_tallyhive_payments_london",
+            "vac_brightwave_backend",
+            "vac_pennant_fraud",
+            "vac_quaywise_backend_go",
+            "vac_mossbank_settlement",
+            "vac_quaywise_ios",
+            "vac_ledgerloop_frontend"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.981,
+          "ndcg@5": 0.949,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_tallyhive_backend_remote",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_tallyhive_backend_remote",
+            "vac_northstack_txn",
+            "vac_quaywise_backend_go",
+            "vac_mossbank_settlement",
+            "vac_ledgerloop_ledger_platform",
+            "vac_bracken_data",
+            "vac_ledgerloop_frontend",
+            "vac_brightwave_backend",
+            "vac_pennant_fraud",
+            "vac_kiln_embedded"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.875,
+          "ndcg@5": 0.875,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_tallyhive_backend_remote",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_tallyhive_backend_remote",
+            "vac_northstack_txn",
+            "vac_ledgerloop_ledger_platform",
+            "vac_quaywise_backend_go",
+            "vac_mossbank_settlement",
+            "vac_brightwave_backend",
+            "vac_pennant_fraud",
+            "vac_tallyhive_payments_london",
+            "vac_ledgerloop_frontend",
+            "vac_kiln_embedded"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.937,
+          "ndcg@5": 0.905,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_tallyhive_backend_remote",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_tallyhive_backend_remote",
+            "vac_northstack_txn",
+            "vac_ledgerloop_ledger_platform",
+            "vac_quaywise_backend_go",
+            "vac_brightwave_backend",
+            "vac_mossbank_settlement",
+            "vac_pennant_fraud",
+            "vac_tallyhive_payments_london",
+            "vac_ledgerloop_frontend",
+            "vac_tallyhire_fullstack"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.934,
+          "ndcg@5": 0.865,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_tallyhive_backend_remote",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Backend engineer who has used the transactional outbox pattern and idempotent event consumers.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "server-side services and APIs engineer who has used the transactional outbox pattern and idempotent event consumers.",
+              "source": "backend",
+              "replaced": "Backend"
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_tallyhive_backend_remote",
+            "vac_ledgerloop_ledger_platform",
+            "vac_northstack_txn",
+            "vac_brightwave_backend",
+            "vac_quaywise_backend_go",
+            "vac_pennant_fraud",
+            "vac_tallyhive_payments_london",
+            "vac_ledgerloop_frontend",
+            "vac_mossbank_settlement",
+            "vac_ferrous_tools"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.97,
+          "ndcg@5": 0.905,
+          "precision@3": 0.667,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_tallyhive_backend_remote",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Backend engineer who has used the transactional outbox pattern and idempotent event consumers.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "server-side services and APIs engineer who has used the transactional outbox pattern and idempotent event consumers.",
+              "source": "backend",
+              "replaced": "Backend"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-grpc-bristol-hybrid",
+      "categories": [
+        "exact technology",
+        "location"
+      ],
+      "has_relevant": true,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": null,
+          "workplace_types": [
+            "hybrid"
+          ],
+          "cities": [
+            "Bristol"
+          ],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": null,
+          "workplace_types": [
+            "hybrid"
+          ],
+          "cities": [
+            "Bristol"
+          ],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_quaywise_backend_go",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_quaywise_backend_go",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_quaywise_backend_go",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_quaywise_backend_go",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_quaywise_backend_go",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_quaywise_backend_go",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_quaywise_backend_go",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_quaywise_backend_go",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_quaywise_backend_go",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_quaywise_backend_go",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Backend engineer using gRPC and PostgreSQL.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "server-side services and APIs engineer using gRPC and PostgreSQL.",
+              "source": "backend",
+              "replaced": "Backend"
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_quaywise_backend_go",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_quaywise_backend_go",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Backend engineer using gRPC and PostgreSQL.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "server-side services and APIs engineer using gRPC and PostgreSQL.",
+              "source": "backend",
+              "replaced": "Backend"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-vision-birmingham",
+      "categories": [
+        "boilerplate trap",
+        "location"
+      ],
+      "has_relevant": true,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [
+            "Birmingham"
+          ],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [
+            "Birmingham"
+          ],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_ferrous_ml",
+            "vac_ferrous_platform",
+            "vac_ferrous_tools",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ferrous_ml",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_ferrous_ml",
+            "vac_ferrous_platform",
+            "vac_ferrous_tools",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ferrous_ml",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_ferrous_ml",
+            "vac_ferrous_tools",
+            "vac_ferrous_platform",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ferrous_ml",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_ferrous_ml",
+            "vac_ferrous_platform",
+            "vac_ferrous_tools",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ferrous_ml",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_ferrous_ml",
+            "vac_ferrous_platform",
+            "vac_ferrous_tools",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ferrous_ml",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Computer vision engineer using PyTorch.",
+              "source": "original",
+              "replaced": null
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_ferrous_ml",
+            "vac_ferrous_platform",
+            "vac_ferrous_tools",
+            "vac_mossbank_settlement"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_ferrous_ml",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Computer vision engineer using PyTorch.",
+              "source": "original",
+              "replaced": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-kotlin-low-latency",
+      "categories": [
+        "exact technology",
+        "multiple requirements",
+        "ambiguous seniority"
+      ],
+      "has_relevant": true,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_pennant_fraud",
+            "vac_mossbank_settlement",
+            "vac_quaywise_backend_go",
+            "vac_ledgerloop_ledger_platform",
+            "vac_brightwave_backend",
+            "vac_northstack_txn",
+            "vac_pennant_grad",
+            "vac_ferrous_ml",
+            "vac_tallyhive_backend_remote",
+            "vac_bracken_data"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.975,
+          "ndcg@5": 0.975,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_pennant_fraud",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_pennant_fraud",
+            "vac_quaywise_backend_go",
+            "vac_pennant_grad",
+            "vac_mossbank_settlement",
+            "vac_northstack_txn",
+            "vac_ledgerloop_ledger_platform",
+            "vac_brightwave_backend",
+            "vac_ferrous_ml",
+            "vac_tallyhive_backend_remote",
+            "vac_kiln_embedded"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.982,
+          "ndcg@5": 0.939,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_pennant_fraud",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_kiln_embedded",
+            "vac_northstack_txn",
+            "vac_tallyhive_backend_remote",
+            "vac_quaywise_backend_go",
+            "vac_mossbank_settlement",
+            "vac_pennant_grad",
+            "vac_bracken_data",
+            "vac_brightwave_backend",
+            "vac_harbourline_sre",
+            "vac_pennant_fraud"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.302,
+          "ndcg@5": 0.053,
+          "precision@3": 0.0,
+          "first_relevant_rank": 10,
+          "reciprocal_rank": 0.1,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_pennant_fraud",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_quaywise_backend_go",
+            "vac_northstack_txn",
+            "vac_pennant_grad",
+            "vac_pennant_fraud",
+            "vac_mossbank_settlement",
+            "vac_kiln_embedded",
+            "vac_tallyhive_backend_remote",
+            "vac_brightwave_backend",
+            "vac_ledgerloop_ledger_platform",
+            "vac_bracken_data"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.531,
+          "ndcg@5": 0.494,
+          "precision@3": 0.0,
+          "first_relevant_rank": 4,
+          "reciprocal_rank": 0.25,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_pennant_fraud",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_quaywise_backend_go",
+            "vac_tallyhive_backend_remote",
+            "vac_northstack_txn",
+            "vac_pennant_fraud",
+            "vac_pennant_grad",
+            "vac_mossbank_settlement",
+            "vac_kiln_embedded",
+            "vac_brightwave_backend",
+            "vac_ledgerloop_ledger_platform",
+            "vac_bracken_data"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.531,
+          "ndcg@5": 0.494,
+          "precision@3": 0.0,
+          "first_relevant_rank": 4,
+          "reciprocal_rank": 0.25,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_pennant_fraud",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Kotlin or Java engineer for low-latency, event-driven systems.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "Kotlin or Java engineer for low-latency, producers and consumers on event streams and message queues.",
+              "source": "event-driven",
+              "replaced": "event-driven systems"
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_pennant_fraud",
+            "vac_quaywise_backend_go",
+            "vac_ledgerloop_ledger_platform",
+            "vac_mossbank_settlement",
+            "vac_pennant_grad",
+            "vac_northstack_txn",
+            "vac_brightwave_backend",
+            "vac_tallyhive_backend_remote",
+            "vac_harbourline_sre",
+            "vac_kiln_embedded"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 1.0,
+          "ndcg@5": 1.0,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_pennant_fraud",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Kotlin or Java engineer for low-latency, event-driven systems.",
+              "source": "original",
+              "replaced": null
+            },
+            {
+              "id": "q1",
+              "text": "Kotlin or Java engineer for low-latency, producers and consumers on event streams and message queues.",
+              "source": "event-driven",
+              "replaced": "event-driven systems"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-forecasting-sklearn",
+      "categories": [
+        "exact technology"
+      ],
+      "has_relevant": true,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": null,
+          "workplace_types": [],
+          "cities": [],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_harbourline_ds",
+            "vac_bracken_data",
+            "vac_ferrous_ml",
+            "vac_pennant_fraud",
+            "vac_ferrous_tools",
+            "vac_ledgerloop_frontend",
+            "vac_mossbank_settlement",
+            "vac_quaywise_ios"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.983,
+          "ndcg@5": 0.983,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_harbourline_ds",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_harbourline_ds",
+            "vac_bracken_data",
+            "vac_pennant_fraud",
+            "vac_mossbank_settlement",
+            "vac_ferrous_ml",
+            "vac_ferrous_tools",
+            "vac_quaywise_ios",
+            "vac_ledgerloop_frontend"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.968,
+          "ndcg@5": 0.968,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_harbourline_ds",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_harbourline_ds",
+            "vac_bracken_data",
+            "vac_ferrous_ml",
+            "vac_ferrous_tools",
+            "vac_harbourline_sre",
+            "vac_kiln_embedded",
+            "vac_mossbank_settlement",
+            "vac_tallyhire_fullstack",
+            "vac_ferrous_platform",
+            "vac_pennant_grad"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.983,
+          "ndcg@5": 0.983,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_harbourline_ds",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_harbourline_ds",
+            "vac_bracken_data",
+            "vac_ferrous_ml",
+            "vac_ferrous_tools",
+            "vac_pennant_fraud",
+            "vac_mossbank_settlement",
+            "vac_ledgerloop_frontend",
+            "vac_quaywise_ios",
+            "vac_harbourline_sre",
+            "vac_kiln_embedded"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.983,
+          "ndcg@5": 0.983,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_harbourline_ds",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_harbourline_ds",
+            "vac_bracken_data",
+            "vac_ferrous_ml",
+            "vac_ferrous_tools",
+            "vac_pennant_fraud",
+            "vac_mossbank_settlement",
+            "vac_ledgerloop_frontend",
+            "vac_quaywise_ios",
+            "vac_harbourline_sre",
+            "vac_kiln_embedded"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.983,
+          "ndcg@5": 0.983,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_harbourline_ds",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Data scientist forecasting demand with scikit-learn.",
+              "source": "original",
+              "replaced": null
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_harbourline_ds",
+            "vac_pennant_fraud",
+            "vac_bracken_data",
+            "vac_ferrous_ml",
+            "vac_ferrous_tools",
+            "vac_harbourline_sre",
+            "vac_brightwave_backend",
+            "vac_ledgerloop_frontend",
+            "vac_pennant_grad",
+            "vac_ledgerloop_ledger_platform"
+          ],
+          "recall@10": 1.0,
+          "ndcg@10": 0.974,
+          "ndcg@5": 0.974,
+          "precision@3": 0.333,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "all_evidence_found": true,
+          "leaked": [],
+          "evidence": [
+            {
+              "vacancy_id": "vac_harbourline_ds",
+              "found": true
+            }
+          ],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Data scientist forecasting demand with scikit-learn.",
+              "source": "original",
+              "replaced": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-cardiff-last-week",
+      "categories": [
+        "no eligible match",
+        "funding window",
+        "location"
+      ],
+      "has_relevant": false,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": 7,
+          "workplace_types": [],
+          "cities": [
+            "Cardiff"
+          ],
+          "uk_only": false
+        },
+        "want": {
+          "funding_within_days": 7,
+          "workplace_types": [],
+          "cities": [
+            "Cardiff"
+          ],
+          "uk_only": false
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [],
+          "recall@10": null,
+          "ndcg@10": null,
+          "ndcg@5": null,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": true,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [],
+          "recall@10": null,
+          "ndcg@10": null,
+          "ndcg@5": null,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": true,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [],
+          "recall@10": null,
+          "ndcg@10": null,
+          "ndcg@5": null,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": true,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [],
+          "recall@10": null,
+          "ndcg@10": null,
+          "ndcg@5": null,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": true,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [],
+          "recall@10": null,
+          "ndcg@10": null,
+          "ndcg@5": null,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": true,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Engineering roles.",
+              "source": "original",
+              "replaced": null
+            }
+          ]
+        },
+        "full": {
+          "ranking": [],
+          "recall@10": null,
+          "ndcg@10": null,
+          "ndcg@5": null,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": true,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Engineering roles.",
+              "source": "original",
+              "replaced": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q-rust-remote",
+      "categories": [
+        "no eligible match",
+        "location"
+      ],
+      "has_relevant": false,
+      "facts": {
+        "filters_ok": true,
+        "got": {
+          "funding_within_days": null,
+          "workplace_types": [
+            "remote"
+          ],
+          "cities": [],
+          "uk_only": true
+        },
+        "want": {
+          "funding_within_days": null,
+          "workplace_types": [
+            "remote"
+          ],
+          "cities": [],
+          "uk_only": true
+        }
+      },
+      "modes": {
+        "keyword": {
+          "ranking": [
+            "vac_mossbank_settlement",
+            "vac_northstack_txn",
+            "vac_tallyhive_backend_remote"
+          ],
+          "recall@10": null,
+          "ndcg@10": null,
+          "ndcg@5": null,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "bm25": {
+          "ranking": [
+            "vac_mossbank_settlement",
+            "vac_northstack_txn",
+            "vac_tallyhive_backend_remote"
+          ],
+          "recall@10": null,
+          "ndcg@10": null,
+          "ndcg@5": null,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "dense": {
+          "ranking": [
+            "vac_mossbank_settlement",
+            "vac_northstack_txn",
+            "vac_tallyhive_backend_remote"
+          ],
+          "recall@10": null,
+          "ndcg@10": null,
+          "ndcg@5": null,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid": {
+          "ranking": [
+            "vac_mossbank_settlement",
+            "vac_northstack_txn",
+            "vac_tallyhive_backend_remote"
+          ],
+          "recall@10": null,
+          "ndcg@10": null,
+          "ndcg@5": null,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": null
+        },
+        "hybrid_expanded": {
+          "ranking": [
+            "vac_mossbank_settlement",
+            "vac_northstack_txn",
+            "vac_tallyhive_backend_remote"
+          ],
+          "recall@10": null,
+          "ndcg@10": null,
+          "ndcg@5": null,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Rust firmware engineer.",
+              "source": "original",
+              "replaced": null
+            }
+          ]
+        },
+        "full": {
+          "ranking": [
+            "vac_tallyhive_backend_remote",
+            "vac_mossbank_settlement",
+            "vac_northstack_txn"
+          ],
+          "recall@10": null,
+          "ndcg@10": null,
+          "ndcg@5": null,
+          "precision@3": 0.0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "all_evidence_found": null,
+          "leaked": [],
+          "evidence": [],
+          "empty_as_expected": null,
+          "expansion": [
+            {
+              "id": "q0",
+              "text": "Rust firmware engineer.",
+              "source": "original",
+              "replaced": null
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

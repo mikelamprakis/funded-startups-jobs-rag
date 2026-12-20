@@ -1,0 +1,53 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: f2h
+      POSTGRES_PASSWORD: f2h
+      POSTGRES_DB: f2h
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U f2h -d f2h"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: . # will run the Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://f2h:f2h@db:5432/f2h
+    ports:
+      - "8000:8000"
+    volumes:
+      # Pinned model files are downloaded once on first start (~230 MB) and cached here.
+      - models:/models
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+  # Optional: refresh the live dataset on a timer. Not started by a plain `docker compose up`;
+  # run `docker compose --profile live up -d` to enable it. Reads public feeds and Ashby boards only.
+  refresher:
+    profiles: ["live"]
+    build: .
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://f2h:f2h@db:5432/f2h
+      LIVE_REFRESH_SECONDS: ${LIVE_REFRESH_SECONDS:-21600}
+    volumes:
+      - models:/models
+    entrypoint: ["sh", "-c", "while true; do python -m app.cli refresh-live || echo 'refresh failed; previous data kept'; sleep $${LIVE_REFRESH_SECONDS}; done"]
+
+volumes:
+  pgdata:
+  models:

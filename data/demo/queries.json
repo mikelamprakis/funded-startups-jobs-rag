@@ -1,0 +1,1306 @@
+{
+  "description": "Hand-labelled queries for the demo dataset. Grades: 3 highly relevant, 2 relevant, 1 partly relevant, 0 not relevant; vacancies not listed count as 0. Labels judge the job's work against the request; strict constraints (funding window, location, board status) are checked separately through expected_filters, must_exclude and exclusion_reasons. 'split' is 'dev' for examples used while building and tuning, 'test' for the frozen benchmark. 'labelled_after_results' is true when labels were written after seeing the system's output, which is acceptable for development examples only. Test labels were written from the adverts in data/demo/corpus.json (demo-v2) before any mode was compared.",
+  "dataset": "demo",
+  "queries": [
+    {
+      "id": "q-example-brief",
+      "split": "dev",
+      "labelled_after_results": true,
+      "categories": [
+        "hidden title match",
+        "boilerplate trap",
+        "multiple requirements",
+        "funding window",
+        "location"
+      ],
+      "query": "Find senior backend roles at startups that announced funding in the last 90 days. I want transaction processing, event-driven systems, or reliability work. UK remote or hybrid in Leeds or Manchester.",
+      "labels": {
+        "vac_ledgerloop_ledger_platform": 3,
+        "vac_tallyhive_backend_remote": 2,
+        "vac_mossbank_settlement": 2,
+        "vac_harbourline_sre": 1,
+        "vac_brightwave_backend": 0,
+        "vac_ledgerloop_frontend": 0,
+        "vac_harbourline_ds": 0,
+        "vac_kiln_embedded": 0
+      },
+      "reasons": {
+        "vac_ledgerloop_ledger_platform": "Reconciles transactions from a Kafka event stream and owns the ledger's reliability.",
+        "vac_tallyhive_backend_remote": "Builds event consumers that turn orders into payouts; mid to senior.",
+        "vac_mossbank_settlement": "Settles supplier payments at volume; location not stated.",
+        "vac_harbourline_sre": "Reliability work, but an SRE role rather than backend.",
+        "vac_brightwave_backend": "The actual job is Django reporting APIs; the matching words are company boilerplate.",
+        "vac_ledgerloop_frontend": "React frontend role.",
+        "vac_harbourline_ds": "Data science forecasting.",
+        "vac_kiln_embedded": "Embedded firmware."
+      },
+      "expected_evidence": [
+        {
+          "vacancy_id": "vac_ledgerloop_ledger_platform",
+          "contains": "Reconcile transactions arriving from our Kafka event stream"
+        }
+      ],
+      "must_exclude": [
+        "vac_quillpay_platform",
+        "vac_northstack_txn",
+        "vac_kiln_event_pipeline",
+        "vac_tallyhive_payments_london"
+      ],
+      "expect_empty": false,
+      "expected_filters": {
+        "funding_within_days": 90,
+        "workplace_types": [
+          "remote",
+          "hybrid"
+        ],
+        "cities": [
+          "Leeds",
+          "Manchester"
+        ],
+        "uk_only": true
+      },
+      "exclusion_reasons": {
+        "vac_quillpay_platform": "stale: last board check 2026-10-20",
+        "vac_northstack_txn": "round 2026-03-10 is outside 90 days",
+        "vac_kiln_event_pipeline": "closed on the board",
+        "vac_tallyhive_payments_london": "office-based in London"
+      }
+    },
+    {
+      "id": "q-dev-reliability-manchester",
+      "split": "dev",
+      "labelled_after_results": false,
+      "categories": [
+        "boilerplate trap",
+        "missing location",
+        "stale role",
+        "location"
+      ],
+      "query": "Reliability engineering on event-driven transaction systems in Manchester.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [],
+        "cities": [
+          "Manchester"
+        ],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_mossbank_settlement": 3,
+        "vac_harbourline_sre": 2,
+        "vac_brightwave_backend": 0
+      },
+      "reasons": {
+        "vac_mossbank_settlement": "Event-driven settlement with error budgets and incident response; location not stated.",
+        "vac_harbourline_sre": "Reliability work, but on a clinic booking platform, not transactions.",
+        "vac_brightwave_backend": "Django reporting APIs; the matching words are company boilerplate."
+      },
+      "expected_evidence": [],
+      "must_exclude": [
+        "vac_quillpay_platform",
+        "vac_ferrous_platform"
+      ],
+      "exclusion_reasons": {
+        "vac_quillpay_platform": "stale: last board check 2026-10-20",
+        "vac_ferrous_platform": "hybrid in Birmingham, not Manchester"
+      },
+      "expect_empty": false
+    },
+    {
+      "id": "q-dev-embedded-rust",
+      "split": "dev",
+      "labelled_after_results": false,
+      "categories": [
+        "exact technology"
+      ],
+      "query": "Embedded engineer writing firmware in Rust.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [],
+        "cities": [],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_kiln_embedded": 3
+      },
+      "reasons": {
+        "vac_kiln_embedded": "Firmware in C and Rust for kiln controllers."
+      },
+      "expected_evidence": [
+        {
+          "vacancy_id": "vac_kiln_embedded",
+          "contains": "Write firmware in C and Rust"
+        }
+      ],
+      "must_exclude": [],
+      "exclusion_reasons": {},
+      "expect_empty": false
+    },
+    {
+      "id": "q-dev-account-executive",
+      "split": "dev",
+      "labelled_after_results": false,
+      "categories": [
+        "non-engineering role"
+      ],
+      "query": "Account executive selling software to accountants.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [],
+        "cities": [],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_ledgerline_ae": 3
+      },
+      "reasons": {
+        "vac_ledgerline_ae": "Sells a bookkeeping app to accountants."
+      },
+      "expected_evidence": [],
+      "must_exclude": [],
+      "exclusion_reasons": {},
+      "expect_empty": false
+    },
+    {
+      "id": "q-dev-ledger-leeds",
+      "split": "dev",
+      "labelled_after_results": false,
+      "categories": [
+        "hidden title match",
+        "location"
+      ],
+      "query": "Ledger reconciliation engineer in Leeds.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [],
+        "cities": [
+          "Leeds"
+        ],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_ledgerloop_ledger_platform": 3,
+        "vac_ledgerloop_frontend": 1
+      },
+      "reasons": {
+        "vac_ledgerloop_ledger_platform": "Reconciles transactions against the double-entry ledger.",
+        "vac_ledgerloop_frontend": "Builds the reconciliation workspace UI, not the reconciliation itself."
+      },
+      "expected_evidence": [
+        {
+          "vacancy_id": "vac_ledgerloop_ledger_platform",
+          "contains": "against bank statements and the double-entry ledger"
+        }
+      ],
+      "must_exclude": [],
+      "exclusion_reasons": {},
+      "expect_empty": false
+    },
+    {
+      "id": "q-kafka-reconciliation",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "hidden title match",
+        "exact technology",
+        "boilerplate trap"
+      ],
+      "query": "Backend engineer reconciling payments from a Kafka event stream.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [],
+        "cities": [],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_ledgerloop_ledger_platform": 3,
+        "vac_mossbank_settlement": 2,
+        "vac_tallyhive_backend_remote": 2,
+        "vac_pennant_fraud": 1,
+        "vac_northstack_txn": 1,
+        "vac_quaywise_backend_go": 1,
+        "vac_tallyhive_payments_london": 1,
+        "vac_brightwave_backend": 0,
+        "vac_bracken_data": 0
+      },
+      "reasons": {
+        "vac_ledgerloop_ledger_platform": "Reconciles transactions from a Kafka event stream; title doesn't say backend.",
+        "vac_mossbank_settlement": "Owns reconciliation between the ledger and bank confirmations in event-driven settlement.",
+        "vac_tallyhive_backend_remote": "Builds event consumers that turn sales into payouts.",
+        "vac_pennant_fraud": "Kafka and card transactions, but fraud scoring, not reconciliation.",
+        "vac_northstack_txn": "Event-driven settlement of card transactions; no reconciliation or Kafka.",
+        "vac_quaywise_backend_go": "Event-sourced backend, but for port bookings.",
+        "vac_tallyhive_payments_london": "Payment reliability and idempotency; no event stream.",
+        "vac_brightwave_backend": "Boilerplate mentions transactions and events; the job is reporting APIs.",
+        "vac_bracken_data": "Kafka Connect into a data warehouse; data engineering."
+      },
+      "expected_evidence": [
+        {
+          "vacancy_id": "vac_ledgerloop_ledger_platform",
+          "contains": "Reconcile transactions arriving from our Kafka event stream"
+        }
+      ],
+      "must_exclude": [
+        "vac_quillpay_platform",
+        "vac_kiln_event_pipeline"
+      ],
+      "exclusion_reasons": {
+        "vac_quillpay_platform": "stale",
+        "vac_kiln_event_pipeline": "closed"
+      },
+      "expect_empty": false
+    },
+    {
+      "id": "q-terraform-kubernetes",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "exact technology",
+        "stale role"
+      ],
+      "query": "Platform engineer with Terraform and Kubernetes experience.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [],
+        "cities": [],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_ferrous_platform": 3,
+        "vac_harbourline_sre": 2,
+        "vac_orbitry_security": 0
+      },
+      "reasons": {
+        "vac_ferrous_platform": "Terraform, Kubernetes and AWS infrastructure as code.",
+        "vac_harbourline_sre": "SRE on Kubernetes with Terraform and Prometheus.",
+        "vac_orbitry_security": "Security role that hardens AWS access."
+      },
+      "expected_evidence": [
+        {
+          "vacancy_id": "vac_ferrous_platform",
+          "contains": "Run our AWS infrastructure as code with Terraform"
+        }
+      ],
+      "must_exclude": [
+        "vac_ferrous_sre"
+      ],
+      "exclusion_reasons": {
+        "vac_ferrous_sre": "stale: last board check 2026-11-02"
+      },
+      "expect_empty": false
+    },
+    {
+      "id": "q-dbt-airflow",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "exact technology"
+      ],
+      "query": "Data engineer who knows dbt and Airflow.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [],
+        "cities": [],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_bracken_data": 3,
+        "vac_harbourline_ds": 0,
+        "vac_ferrous_ml": 0
+      },
+      "reasons": {
+        "vac_bracken_data": "Snowflake with dbt and Airflow.",
+        "vac_harbourline_ds": "Data scientist, not data engineering.",
+        "vac_ferrous_ml": "Machine learning engineer."
+      },
+      "expected_evidence": [
+        {
+          "vacancy_id": "vac_bracken_data",
+          "contains": "Model data in Snowflake with dbt"
+        }
+      ],
+      "must_exclude": [],
+      "exclusion_reasons": {},
+      "expect_empty": false
+    },
+    {
+      "id": "q-dbt-airflow-90-days",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "exact technology",
+        "funding window",
+        "no eligible match"
+      ],
+      "query": "Data engineer roles using dbt and Airflow at startups that raised funding in the last 90 days.",
+      "expected_filters": {
+        "funding_within_days": 90,
+        "workplace_types": [],
+        "cities": [],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_harbourline_ds": 0
+      },
+      "reasons": {
+        "vac_harbourline_ds": "Data scientist, not data engineering."
+      },
+      "expected_evidence": [],
+      "must_exclude": [
+        "vac_bracken_data"
+      ],
+      "exclusion_reasons": {
+        "vac_bracken_data": "round 2026-08-01 is 121 days before the as-of date"
+      },
+      "expect_empty": false
+    },
+    {
+      "id": "q-tallyhive-backend",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "similar company name"
+      ],
+      "query": "Backend engineering jobs at Tallyhive.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [],
+        "cities": [],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_tallyhive_backend_remote": 3,
+        "vac_tallyhive_payments_london": 2,
+        "vac_tallyhire_fullstack": 0
+      },
+      "reasons": {
+        "vac_tallyhive_backend_remote": "Tallyhive backend role.",
+        "vac_tallyhive_payments_london": "Tallyhive payments reliability engineer: backend work.",
+        "vac_tallyhire_fullstack": "TallyHire is a different company with a similar name."
+      },
+      "expected_evidence": [],
+      "must_exclude": [],
+      "exclusion_reasons": {},
+      "expect_empty": false
+    },
+    {
+      "id": "q-ledgerline-roles",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "similar company name"
+      ],
+      "query": "Open roles at Ledgerline.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [],
+        "cities": [],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_ledgerline_ae": 3,
+        "vac_ledgerloop_ledger_platform": 0,
+        "vac_ledgerloop_frontend": 0
+      },
+      "reasons": {
+        "vac_ledgerline_ae": "Ledgerline's only role.",
+        "vac_ledgerloop_ledger_platform": "Ledgerloop is a different company.",
+        "vac_ledgerloop_frontend": "Ledgerloop is a different company."
+      },
+      "expected_evidence": [],
+      "must_exclude": [],
+      "exclusion_reasons": {},
+      "expect_empty": false
+    },
+    {
+      "id": "q-ml-deep-learning",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "boilerplate trap"
+      ],
+      "query": "Machine learning engineer training deep learning models.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [],
+        "cities": [],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_ferrous_ml": 3,
+        "vac_harbourline_ds": 1,
+        "vac_ferrous_tools": 0
+      },
+      "reasons": {
+        "vac_ferrous_ml": "Trains PyTorch vision models.",
+        "vac_harbourline_ds": "Classical forecasting with scikit-learn, not deep learning.",
+        "vac_ferrous_tools": "AI and deep learning appear only in company boilerplate; the job is Django tools."
+      },
+      "expected_evidence": [
+        {
+          "vacancy_id": "vac_ferrous_ml",
+          "contains": "Train and evaluate image classification and segmentation models in PyTorch"
+        }
+      ],
+      "must_exclude": [],
+      "exclusion_reasons": {},
+      "expect_empty": false
+    },
+    {
+      "id": "q-django-internal-tools",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "exact technology",
+        "boilerplate trap"
+      ],
+      "query": "Python Django developer building internal admin tools.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [],
+        "cities": [],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_ferrous_tools": 3,
+        "vac_brightwave_backend": 2,
+        "vac_tallyhire_fullstack": 0,
+        "vac_ferrous_ml": 0
+      },
+      "reasons": {
+        "vac_ferrous_tools": "Django admin and back-office tools, despite the AI boilerplate.",
+        "vac_brightwave_backend": "Django REST APIs and Django admin for customer success.",
+        "vac_tallyhire_fullstack": "TypeScript stack.",
+        "vac_ferrous_ml": "Machine learning."
+      },
+      "expected_evidence": [
+        {
+          "vacancy_id": "vac_ferrous_tools",
+          "contains": "a Django admin for customer accounts"
+        }
+      ],
+      "must_exclude": [],
+      "exclusion_reasons": {},
+      "expect_empty": false
+    },
+    {
+      "id": "q-ios-swiftui",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "exact technology"
+      ],
+      "query": "iOS developer with Swift and SwiftUI.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [],
+        "cities": [],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_quaywise_ios": 3,
+        "vac_ledgerloop_frontend": 0
+      },
+      "reasons": {
+        "vac_quaywise_ios": "Owns the iOS app in Swift and SwiftUI.",
+        "vac_ledgerloop_frontend": "Web frontend in React."
+      },
+      "expected_evidence": [
+        {
+          "vacancy_id": "vac_quaywise_ios",
+          "contains": "You will own our iOS app in Swift and SwiftUI"
+        }
+      ],
+      "must_exclude": [],
+      "exclusion_reasons": {},
+      "expect_empty": false
+    },
+    {
+      "id": "q-ios-swiftui-remote",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "exact technology",
+        "location",
+        "no eligible match"
+      ],
+      "query": "iOS developer with SwiftUI, remote in the UK.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [
+          "remote"
+        ],
+        "cities": [],
+        "uk_only": true
+      },
+      "labels": {},
+      "reasons": {},
+      "expected_evidence": [],
+      "must_exclude": [
+        "vac_quaywise_ios"
+      ],
+      "exclusion_reasons": {
+        "vac_quaywise_ios": "office-based in Bristol; the request asks for remote"
+      },
+      "expect_empty": false
+    },
+    {
+      "id": "q-event-sourcing-go",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "exact technology",
+        "multiple requirements"
+      ],
+      "query": "Go engineer building event-sourced systems.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [],
+        "cities": [],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_quaywise_backend_go": 3,
+        "vac_mossbank_settlement": 1,
+        "vac_ledgerloop_ledger_platform": 1
+      },
+      "reasons": {
+        "vac_quaywise_backend_go": "Go booking service with event sourcing on NATS JetStream.",
+        "vac_mossbank_settlement": "Redesigning settlement as event-sourced; no Go.",
+        "vac_ledgerloop_ledger_platform": "Go is one option; event streams but not event sourcing."
+      },
+      "expected_evidence": [
+        {
+          "vacancy_id": "vac_quaywise_backend_go",
+          "contains": "Model bookings with event sourcing"
+        }
+      ],
+      "must_exclude": [],
+      "exclusion_reasons": {},
+      "expect_empty": false
+    },
+    {
+      "id": "q-realtime-fraud",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "exact technology",
+        "multiple requirements"
+      ],
+      "query": "Real-time fraud detection on card transactions with Kafka Streams or Flink.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [],
+        "cities": [],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_pennant_fraud": 3,
+        "vac_northstack_txn": 1,
+        "vac_pennant_grad": 0
+      },
+      "reasons": {
+        "vac_pennant_fraud": "Scores card transactions for fraud with Kafka Streams and Flink.",
+        "vac_northstack_txn": "Authorises card transactions; no fraud work.",
+        "vac_pennant_grad": "Graduate rotation that mentions the fraud team in passing."
+      },
+      "expected_evidence": [
+        {
+          "vacancy_id": "vac_pennant_fraud",
+          "contains": "Score every card transaction for fraud in real time"
+        }
+      ],
+      "must_exclude": [],
+      "exclusion_reasons": {},
+      "expect_empty": false
+    },
+    {
+      "id": "q-senior-payments-london",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "ambiguous seniority",
+        "location",
+        "missing location"
+      ],
+      "query": "Senior payments engineer in London.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [],
+        "cities": [
+          "London"
+        ],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_tallyhive_payments_london": 3,
+        "vac_pennant_fraud": 2,
+        "vac_mossbank_settlement": 2,
+        "vac_pennant_grad": 0
+      },
+      "reasons": {
+        "vac_tallyhive_payments_london": "Senior engineer on payment reliability, in London.",
+        "vac_pennant_fraud": "Senior engineer on card payment fraud, in London.",
+        "vac_mossbank_settlement": "Staff engineer on payment settlement; location not stated.",
+        "vac_pennant_grad": "Graduate role at a payments company."
+      },
+      "expected_evidence": [],
+      "must_exclude": [
+        "vac_northstack_txn",
+        "vac_tallyhive_backend_remote"
+      ],
+      "exclusion_reasons": {
+        "vac_northstack_txn": "remote: naming a city without 'remote' allows hybrid and on-site only",
+        "vac_tallyhive_backend_remote": "remote: naming a city without 'remote' allows hybrid and on-site only"
+      },
+      "expect_empty": false
+    },
+    {
+      "id": "q-graduate-engineer",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "ambiguous seniority"
+      ],
+      "query": "Graduate or junior software engineer role, no experience needed.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [],
+        "cities": [],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_pennant_grad": 3,
+        "vac_tallyhive_backend_remote": 0
+      },
+      "reasons": {
+        "vac_pennant_grad": "Graduate programme, no professional experience required.",
+        "vac_tallyhive_backend_remote": "Mid to senior."
+      },
+      "expected_evidence": [
+        {
+          "vacancy_id": "vac_pennant_grad",
+          "contains": "Join our two-year graduate programme"
+        }
+      ],
+      "must_exclude": [],
+      "exclusion_reasons": {},
+      "expect_empty": false
+    },
+    {
+      "id": "q-staff-settlement",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "ambiguous seniority",
+        "missing location",
+        "hidden title match"
+      ],
+      "query": "Staff or principal engineer to lead the design of payment settlement systems.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [],
+        "cities": [],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_mossbank_settlement": 3,
+        "vac_northstack_txn": 1,
+        "vac_ledgerloop_ledger_platform": 1,
+        "vac_tallyhive_payments_london": 1
+      },
+      "reasons": {
+        "vac_mossbank_settlement": "Staff engineer setting the direction of settlement.",
+        "vac_northstack_txn": "Settlement services, but a senior rather than staff role.",
+        "vac_ledgerloop_ledger_platform": "Ledger and payment events; not staff level or settlement design.",
+        "vac_tallyhive_payments_london": "Payment reliability; senior, not staff."
+      },
+      "expected_evidence": [
+        {
+          "vacancy_id": "vac_mossbank_settlement",
+          "contains": "Lead the redesign of batch settlement into a streaming, event-sourced model"
+        }
+      ],
+      "must_exclude": [],
+      "exclusion_reasons": {},
+      "expect_empty": false
+    },
+    {
+      "id": "q-sre-slos",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "stale role"
+      ],
+      "query": "Site reliability engineer: SLOs, alerting and incident response.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [],
+        "cities": [],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_harbourline_sre": 3,
+        "vac_ferrous_platform": 2,
+        "vac_ledgerloop_ledger_platform": 1,
+        "vac_mossbank_settlement": 1,
+        "vac_tallyhive_payments_london": 1
+      },
+      "reasons": {
+        "vac_harbourline_sre": "SLOs, alerting and incident response.",
+        "vac_ferrous_platform": "On-call and Prometheus/Grafana alerting on a platform team.",
+        "vac_ledgerloop_ledger_platform": "Defines SLOs and runs on-call, but a backend role.",
+        "vac_mossbank_settlement": "Error budgets and incident response as part of a staff role.",
+        "vac_tallyhive_payments_london": "Incident response for payments."
+      },
+      "expected_evidence": [
+        {
+          "vacancy_id": "vac_harbourline_sre",
+          "contains": "Define SLOs, improve alerting, run incident response"
+        }
+      ],
+      "must_exclude": [
+        "vac_ferrous_sre"
+      ],
+      "exclusion_reasons": {
+        "vac_ferrous_sre": "stale: last board check 2026-11-02"
+      },
+      "expect_empty": false
+    },
+    {
+      "id": "q-sre-manchester-hybrid",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "location",
+        "stale role",
+        "abbreviation"
+      ],
+      "query": "SRE role, hybrid in Manchester.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [
+          "hybrid"
+        ],
+        "cities": [
+          "Manchester"
+        ],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_harbourline_sre": 3,
+        "vac_mossbank_settlement": 1,
+        "vac_brightwave_backend": 0
+      },
+      "reasons": {
+        "vac_harbourline_sre": "Site Reliability Engineer, hybrid in Manchester.",
+        "vac_mossbank_settlement": "Some reliability work; location not stated.",
+        "vac_brightwave_backend": "Reliability only in boilerplate."
+      },
+      "expected_evidence": [],
+      "must_exclude": [
+        "vac_quillpay_platform",
+        "vac_ferrous_sre",
+        "vac_ferrous_platform"
+      ],
+      "exclusion_reasons": {
+        "vac_quillpay_platform": "stale",
+        "vac_ferrous_sre": "stale and in Birmingham",
+        "vac_ferrous_platform": "hybrid in Birmingham"
+      },
+      "expect_empty": false
+    },
+    {
+      "id": "q-security-soc2",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "missing dates"
+      ],
+      "query": "Security engineer to run threat modelling and SOC 2.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [],
+        "cities": [],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_orbitry_security": 3
+      },
+      "reasons": {
+        "vac_orbitry_security": "Threat modelling and SOC 2; no publication date from the provider."
+      },
+      "expected_evidence": [
+        {
+          "vacancy_id": "vac_orbitry_security",
+          "contains": "Run threat modelling for new features"
+        }
+      ],
+      "must_exclude": [],
+      "exclusion_reasons": {},
+      "expect_empty": false
+    },
+    {
+      "id": "q-frontend-leeds",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "exact technology",
+        "location"
+      ],
+      "query": "Frontend engineer with React and TypeScript in Leeds.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [],
+        "cities": [
+          "Leeds"
+        ],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_ledgerloop_frontend": 3,
+        "vac_tallyhire_fullstack": 2,
+        "vac_kiln_embedded": 0
+      },
+      "reasons": {
+        "vac_ledgerloop_frontend": "React and TypeScript frontend in Leeds.",
+        "vac_tallyhire_fullstack": "Full-stack with a React front end, in Leeds.",
+        "vac_kiln_embedded": "Firmware."
+      },
+      "expected_evidence": [
+        {
+          "vacancy_id": "vac_ledgerloop_frontend",
+          "contains": "in React and TypeScript"
+        }
+      ],
+      "must_exclude": [],
+      "exclusion_reasons": {},
+      "expect_empty": false
+    },
+    {
+      "id": "q-frontend-leeds-90-days",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "funding window",
+        "similar company name",
+        "location"
+      ],
+      "query": "Frontend React and TypeScript roles in Leeds at startups that raised funding in the last 90 days.",
+      "expected_filters": {
+        "funding_within_days": 90,
+        "workplace_types": [],
+        "cities": [
+          "Leeds"
+        ],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_ledgerloop_frontend": 3
+      },
+      "reasons": {
+        "vac_ledgerloop_frontend": "React and TypeScript frontend in Leeds; round inside 90 days."
+      },
+      "expected_evidence": [],
+      "must_exclude": [
+        "vac_tallyhire_fullstack"
+      ],
+      "exclusion_reasons": {
+        "vac_tallyhire_fullstack": "round 2026-07-20 is 133 days before the as-of date"
+      },
+      "expect_empty": false
+    },
+    {
+      "id": "q-fullstack-6-months",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "funding window",
+        "exact technology"
+      ],
+      "query": "Full-stack TypeScript and Node.js engineer at a company funded in the last 6 months.",
+      "expected_filters": {
+        "funding_within_days": 180,
+        "workplace_types": [],
+        "cities": [],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_tallyhire_fullstack": 3,
+        "vac_ledgerloop_frontend": 1
+      },
+      "reasons": {
+        "vac_tallyhire_fullstack": "TypeScript, Node.js and React; round 133 days ago, inside 6 months.",
+        "vac_ledgerloop_frontend": "TypeScript, but frontend only."
+      },
+      "expected_evidence": [
+        {
+          "vacancy_id": "vac_tallyhire_fullstack",
+          "contains": "a Node.js API with PostgreSQL and a React front end"
+        }
+      ],
+      "must_exclude": [],
+      "exclusion_reasons": {},
+      "expect_empty": false
+    },
+    {
+      "id": "q-card-processing-year",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "funding window",
+        "location",
+        "missing location"
+      ],
+      "query": "Senior backend engineer for card transaction processing, remote UK, at companies that raised in the last year.",
+      "expected_filters": {
+        "funding_within_days": 365,
+        "workplace_types": [
+          "remote"
+        ],
+        "cities": [],
+        "uk_only": true
+      },
+      "labels": {
+        "vac_northstack_txn": 3,
+        "vac_tallyhive_backend_remote": 1,
+        "vac_mossbank_settlement": 1
+      },
+      "reasons": {
+        "vac_northstack_txn": "Card transaction processing, remote UK; round 265 days ago.",
+        "vac_tallyhive_backend_remote": "Payout events, not card transactions.",
+        "vac_mossbank_settlement": "Supplier payment settlement, not card processing; location not stated."
+      },
+      "expected_evidence": [
+        {
+          "vacancy_id": "vac_northstack_txn",
+          "contains": "Scale transaction processing for peak volumes"
+        }
+      ],
+      "must_exclude": [
+        "vac_pennant_fraud",
+        "vac_tallyhive_payments_london"
+      ],
+      "exclusion_reasons": {
+        "vac_pennant_fraud": "hybrid in London; the request asks for remote",
+        "vac_tallyhive_payments_london": "office-based in London"
+      },
+      "expect_empty": false
+    },
+    {
+      "id": "q-card-processing-90-days",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "funding window",
+        "no eligible match",
+        "location"
+      ],
+      "query": "Senior backend engineer for card transaction processing, remote UK, at companies that raised in the last 90 days.",
+      "expected_filters": {
+        "funding_within_days": 90,
+        "workplace_types": [
+          "remote"
+        ],
+        "cities": [],
+        "uk_only": true
+      },
+      "labels": {
+        "vac_tallyhive_backend_remote": 1,
+        "vac_mossbank_settlement": 1
+      },
+      "reasons": {
+        "vac_tallyhive_backend_remote": "Payout events, not card transactions.",
+        "vac_mossbank_settlement": "Supplier payment settlement, not card processing."
+      },
+      "expected_evidence": [],
+      "must_exclude": [
+        "vac_northstack_txn",
+        "vac_pennant_fraud"
+      ],
+      "exclusion_reasons": {
+        "vac_northstack_txn": "round 2026-03-10 is outside 90 days",
+        "vac_pennant_fraud": "hybrid in London; the request asks for remote"
+      },
+      "expect_empty": false
+    },
+    {
+      "id": "q-telemetry-pipeline",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "closed role",
+        "no eligible match"
+      ],
+      "query": "Backend engineer for an event pipeline ingesting IoT telemetry.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [],
+        "cities": [],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_bracken_data": 1,
+        "vac_kiln_embedded": 0
+      },
+      "reasons": {
+        "vac_bracken_data": "Streams meter readings into a warehouse; data engineering.",
+        "vac_kiln_embedded": "Firmware on the devices, not the pipeline."
+      },
+      "expected_evidence": [],
+      "must_exclude": [
+        "vac_kiln_event_pipeline"
+      ],
+      "exclusion_reasons": {
+        "vac_kiln_event_pipeline": "closed on the board"
+      },
+      "expect_empty": false
+    },
+    {
+      "id": "q-outbox-idempotent",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "exact technology",
+        "multiple requirements",
+        "missing dates"
+      ],
+      "query": "Backend engineer who has used the transactional outbox pattern and idempotent event consumers.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [],
+        "cities": [],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_tallyhive_backend_remote": 3,
+        "vac_ledgerloop_ledger_platform": 2,
+        "vac_tallyhive_payments_london": 1,
+        "vac_mossbank_settlement": 1
+      },
+      "reasons": {
+        "vac_tallyhive_backend_remote": "Outbox pattern for event consumers; no publication date.",
+        "vac_ledgerloop_ledger_platform": "Idempotent consumers on a Kafka stream.",
+        "vac_tallyhive_payments_london": "Idempotency keys for payments; no event consumers.",
+        "vac_mossbank_settlement": "Exactly-once effects in event-driven settlement."
+      },
+      "expected_evidence": [
+        {
+          "vacancy_id": "vac_tallyhive_backend_remote",
+          "contains": "using the transactional outbox pattern"
+        }
+      ],
+      "must_exclude": [],
+      "exclusion_reasons": {},
+      "expect_empty": false
+    },
+    {
+      "id": "q-grpc-bristol-hybrid",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "exact technology",
+        "location"
+      ],
+      "query": "Backend engineer using gRPC and PostgreSQL, hybrid in Bristol.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [
+          "hybrid"
+        ],
+        "cities": [
+          "Bristol"
+        ],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_quaywise_backend_go": 3
+      },
+      "reasons": {
+        "vac_quaywise_backend_go": "gRPC APIs with PostgreSQL, hybrid in Bristol."
+      },
+      "expected_evidence": [
+        {
+          "vacancy_id": "vac_quaywise_backend_go",
+          "contains": "Expose gRPC APIs"
+        }
+      ],
+      "must_exclude": [
+        "vac_quaywise_ios",
+        "vac_ledgerline_ae"
+      ],
+      "exclusion_reasons": {
+        "vac_quaywise_ios": "office-based; the request asks for hybrid",
+        "vac_ledgerline_ae": "office-based; the request asks for hybrid"
+      },
+      "expect_empty": false
+    },
+    {
+      "id": "q-vision-birmingham",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "boilerplate trap",
+        "location"
+      ],
+      "query": "Computer vision engineer using PyTorch in Birmingham.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [],
+        "cities": [
+          "Birmingham"
+        ],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_ferrous_ml": 3,
+        "vac_ferrous_tools": 0,
+        "vac_ferrous_platform": 0
+      },
+      "reasons": {
+        "vac_ferrous_ml": "PyTorch vision models, Birmingham.",
+        "vac_ferrous_tools": "Computer vision appears only in boilerplate.",
+        "vac_ferrous_platform": "Infrastructure."
+      },
+      "expected_evidence": [
+        {
+          "vacancy_id": "vac_ferrous_ml",
+          "contains": "Train and evaluate image classification and segmentation models in PyTorch"
+        }
+      ],
+      "must_exclude": [],
+      "exclusion_reasons": {},
+      "expect_empty": false
+    },
+    {
+      "id": "q-kotlin-low-latency",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "exact technology",
+        "multiple requirements",
+        "ambiguous seniority"
+      ],
+      "query": "Kotlin or Java engineer for low-latency, event-driven systems.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [],
+        "cities": [],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_pennant_fraud": 3,
+        "vac_ledgerloop_ledger_platform": 1,
+        "vac_quaywise_backend_go": 1,
+        "vac_pennant_grad": 0
+      },
+      "reasons": {
+        "vac_pennant_fraud": "Low-latency event-driven systems in Java or Kotlin.",
+        "vac_ledgerloop_ledger_platform": "Kotlin is one option; event-driven ledger, latency not stressed.",
+        "vac_quaywise_backend_go": "Event-sourced and latency-sensitive, but in Go.",
+        "vac_pennant_grad": "Graduate programme; mentions Java or Kotlin only as languages."
+      },
+      "expected_evidence": [
+        {
+          "vacancy_id": "vac_pennant_fraud",
+          "contains": "Keep the decision path under 50 milliseconds at p99"
+        }
+      ],
+      "must_exclude": [],
+      "exclusion_reasons": {},
+      "expect_empty": false
+    },
+    {
+      "id": "q-forecasting-sklearn",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "exact technology"
+      ],
+      "query": "Data scientist forecasting demand with scikit-learn.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [],
+        "cities": [],
+        "uk_only": false
+      },
+      "labels": {
+        "vac_harbourline_ds": 3,
+        "vac_ferrous_ml": 1
+      },
+      "reasons": {
+        "vac_harbourline_ds": "Forecasts appointment demand with pandas and scikit-learn.",
+        "vac_ferrous_ml": "Machine learning, but deep learning for vision."
+      },
+      "expected_evidence": [
+        {
+          "vacancy_id": "vac_harbourline_ds",
+          "contains": "Forecast appointment demand and no-show risk"
+        }
+      ],
+      "must_exclude": [],
+      "exclusion_reasons": {},
+      "expect_empty": false
+    },
+    {
+      "id": "q-cardiff-last-week",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "no eligible match",
+        "funding window",
+        "location"
+      ],
+      "query": "Engineering roles in Cardiff at startups that raised funding in the last week.",
+      "expected_filters": {
+        "funding_within_days": 7,
+        "workplace_types": [],
+        "cities": [
+          "Cardiff"
+        ],
+        "uk_only": false
+      },
+      "labels": {},
+      "reasons": {},
+      "expected_evidence": [],
+      "must_exclude": [
+        "vac_pennant_fraud",
+        "vac_pennant_grad"
+      ],
+      "exclusion_reasons": {
+        "vac_pennant_fraud": "London, not Cardiff",
+        "vac_pennant_grad": "London, not Cardiff"
+      },
+      "expect_empty": true
+    },
+    {
+      "id": "q-rust-remote",
+      "split": "test",
+      "labelled_after_results": false,
+      "categories": [
+        "no eligible match",
+        "location"
+      ],
+      "query": "Rust firmware engineer, fully remote in the UK.",
+      "expected_filters": {
+        "funding_within_days": null,
+        "workplace_types": [
+          "remote"
+        ],
+        "cities": [],
+        "uk_only": true
+      },
+      "labels": {},
+      "reasons": {},
+      "expected_evidence": [],
+      "must_exclude": [
+        "vac_kiln_embedded"
+      ],
+      "exclusion_reasons": {
+        "vac_kiln_embedded": "hybrid in Leeds; the request asks for remote"
+      },
+      "expect_empty": false
+    }
+  ],
+  "corpus_version": "demo-v2"
+}
